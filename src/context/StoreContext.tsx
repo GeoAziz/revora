@@ -1,10 +1,15 @@
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
+import { onAuthStateChanged, signInWithEmailAndPassword, signOut } from 'firebase/auth';
+import { collection, doc, getDoc, getDocs, query, serverTimestamp, setDoc, where } from 'firebase/firestore';
+import { auth, db } from '../lib/firebase';
 import {
   CurrencyCode,
   CurrencyConfig,
   Product,
   REV_CURRENCIES,
   REV_PRODUCTS,
+  REV_REVIEWS,
+  ReviewItemData,
   VehicleCategory,
 } from '../data/revoraData';
 import {
@@ -140,6 +145,8 @@ function loadInitialCart(): CartItem[] {
 }
 
 interface StoreContextValue {
+  products: Product[];
+  reviews: ReviewItemData[];
   route: RouteState;
   navigate: (to: string) => void;
   currency: CurrencyConfig;
@@ -168,7 +175,7 @@ interface StoreContextValue {
     paymentMethod: string;
   }) => SimulatedOrder;
   demoUserEmail: string | null;
-  signInDemo: (email: string) => void;
+  signInDemo: (email: string, password?: string) => Promise<void> | void;
   signOutDemo: () => void;
   privacyOptOut: boolean;
   togglePrivacyOptOut: () => void;
@@ -468,13 +475,141 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       setOrders((prev) => [newOrder, ...prev]);
       setDemoUserEmail((prev) => prev || details.email);
       setCart([]);
+      if (auth.currentUser) {
+        setDoc(doc(db, 'orders', orderNum), {
+          id: orderNum,
+          userId: auth.currentUser.uid,
+          email: details.email,
+          status: 'paid',
+          currency: currency.code,
+          subtotal: cartTotals.saleTotal,
+          discount: cartTotals.savings,
+          total: cartTotals.saleTotal,
+          items: cart.map((item) => ({
+            handle: item.handle,
+            variantId: item.sku,
+            title: item.title,
+            finish: item.finish,
+            quantity: item.qty,
+            unitPriceCad: 114.99,
+          })),
+          shippingAddress: {
+            name: details.customerName,
+            line1: details.shippingAddress,
+            city: details.cityCountry,
+            postalCode: '',
+            country: '',
+          },
+          createdAt: serverTimestamp(),
+        }).catch(() => {});
+      }
       return newOrder;
     },
     [cart, cartTotals, currency],
   );
 
+  const [products, setProducts] = useState<Product[]>(REV_PRODUCTS);
+  const [reviews, setReviews] = useState<ReviewItemData[]>(REV_REVIEWS);
+
+  useEffect(() => {
+    let active = true;
+    (async () => {
+      try {
+        const [prodSnap, revSnap] = await Promise.all([
+          getDocs(collection(db, 'products')),
+          getDocs(collection(db, 'reviews')),
+        ]);
+        if (!active) return;
+        if (!prodSnap.empty) {
+          const loadedProducts = prodSnap.docs
+            .map((d) => d.data() as Product)
+            .sort((a, b) => (a.featuredOrder ?? 99) - (b.featuredOrder ?? 99));
+          setProducts(loadedProducts);
+        }
+        if (!revSnap.empty) {
+          const loadedReviews = revSnap.docs.map((d) => d.data() as ReviewItemData);
+          setReviews(loadedReviews);
+        }
+      } catch {
+        // Keep static fallback if Firestore is unavailable
+      }
+    })();
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  useEffect(() => {
+    const unsub = onAuthStateChanged(auth, async (user) => {
+      if (!user) return;
+      setDemoUserEmail(user.email);
+      try {
+        const userSnap = await getDoc(doc(db, 'users', user.uid));
+        if (userSnap.exists()) {
+          const data = userSnap.data();
+          if (data.preferredCurrency) {
+            const found = REV_CURRENCIES.find((c) => c.code === data.preferredCurrency);
+            if (found) setCurrency(found.code);
+          }
+        }
+        const ordersSnap = await getDocs(query(collection(db, 'orders'), where('userId', '==', user.uid)));
+        const loadedOrders: SimulatedOrder[] = ordersSnap.docs.map((d) => {
+          const o = d.data();
+          const items = Array.isArray(o.items) ? o.items : [];
+          return {
+            id: o.id || d.id,
+            createdAt: o.createdAt?.toDate ? o.createdAt.toDate().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) : 'Recent',
+            customerName: o.shippingAddress?.name || user.displayName || user.email || 'Collector',
+            email: o.email || user.email || '',
+            shippingAddress: o.shippingAddress?.line1 || '',
+            cityCountry: [o.shippingAddress?.city, o.shippingAddress?.country].filter(Boolean).join(', '),
+            paymentMethod: 'Card',
+            currencyCode: (o.currency as CurrencyCode) || 'CAD',
+            totalFormatted: `${o.total ?? 0} ${o.currency || 'CAD'}`,
+            savingsFormatted: `${o.discount ?? 0}`,
+            itemCount: items.reduce((sum: number, it: { quantity?: number }) => sum + (it.quantity || 1), 0),
+            items: items.map((it: { handle: string; variantId: string; title: string; finish: string; quantity: number }) => ({
+              handle: it.handle,
+              sku: it.variantId,
+              title: it.title,
+              finish: it.finish,
+              qty: it.quantity || 1,
+              colorHex: '#171717',
+            })),
+            eta: 'Dec 21 – Jan 5',
+            trackingNumber: `RVX${d.id.replace(/\D/g, '').padStart(9, '0')}CA`,
+            steps: [
+              { label: 'Order Confirmed', detail: 'Collector reservation logged', completed: true },
+              { label: 'Quality & Mist Check', detail: 'Ultrasonic & LED inspection', completed: true, current: o.status !== 'shipped' },
+              { label: 'Foam-Box Dispatch', detail: '3–7 business days processing', completed: o.status === 'shipped', current: o.status === 'shipped' },
+              { label: 'Tracked Delivery', detail: 'Estimated Dec 21 – Jan 5', completed: false },
+            ],
+          };
+        });
+        if (loadedOrders.length > 0) {
+          setOrders(loadedOrders);
+        }
+      } catch {
+        // Keep local state if Firestore read fails
+      }
+    });
+    return () => unsub();
+  }, []);
+
   const signInDemo = useCallback(
-    (email: string) => {
+    async (email: string, password?: string) => {
+      if (password) {
+        try {
+          await signInWithEmailAndPassword(auth, email, password);
+          setDemoUserEmail(email);
+          showToast(`Signed in as ${email}`);
+          navigate('/account');
+        } catch (err: unknown) {
+          const msg = (err as { message?: string }).message || 'Sign-in failed';
+          showToast(msg);
+        }
+        return;
+      }
       setDemoUserEmail(email);
       showToast(`Signed in as ${email}`);
       navigate('/account');
@@ -483,8 +618,10 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   );
 
   const signOutDemo = useCallback(() => {
+    signOut(auth).catch(() => {});
     setDemoUserEmail(null);
-    showToast('Signed out of demo session');
+    setOrders([]);
+    showToast('Signed out');
     navigate('/account/login');
   }, [navigate, showToast]);
 
@@ -530,6 +667,8 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   );
 
   const value: StoreContextValue = {
+    products,
+    reviews,
     route,
     navigate,
     currency,

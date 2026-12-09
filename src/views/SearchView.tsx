@@ -1,13 +1,12 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { Search } from 'lucide-react';
-import { REV_PRODUCTS } from '../data/revoraData';
 import { useStore } from '../context/StoreContext';
 import { ProductCard } from '../components/ProductCard';
 
 const SUGGESTIONS = ['Chrome', 'Purple', 'JDM', 'Muscle', 'Black', 'V16', 'Pop-up'];
 
 export const SearchView: React.FC<{ initialQuery: string }> = ({ initialQuery }) => {
-  const { navigate } = useStore();
+  const { navigate, products } = useStore();
   const [inputVal, setInputVal] = useState(initialQuery);
 
   useEffect(() => {
@@ -17,8 +16,8 @@ export const SearchView: React.FC<{ initialQuery: string }> = ({ initialQuery })
   const term = initialQuery.trim().toLowerCase();
 
   const results = useMemo(() => {
-    if (!term) return REV_PRODUCTS;
-    return REV_PRODUCTS.filter(
+    if (!term) return products;
+    return products.filter(
       (p) =>
         p.title.toLowerCase().includes(term) ||
         p.category.toLowerCase().includes(term) ||

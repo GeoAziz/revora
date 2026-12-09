@@ -21,6 +21,7 @@ export const AccountView: React.FC<AccountViewProps> = ({ isLogin = false }) => 
   } = useStore();
 
   const [emailInput, setEmailInput] = useState('');
+  const [passwordInput, setPasswordInput] = useState('');
   const [emailErr, setEmailErr] = useState('');
 
   if (isLogin) {
@@ -32,7 +33,7 @@ export const AccountView: React.FC<AccountViewProps> = ({ isLogin = false }) => 
         return;
       }
       setEmailErr('');
-      signInDemo(val);
+      signInDemo(val, passwordInput || undefined);
     };
 
     return (
@@ -48,11 +49,27 @@ export const AccountView: React.FC<AccountViewProps> = ({ isLogin = false }) => 
         <div className="space-y-4">
           <button
             type="button"
-            onClick={() => signInDemo('collector@revora.com')}
+            onClick={() => signInDemo('alex.mercer@revora.demo', 'RevoraDemo!2026')}
             className="w-full min-h-[46px] bg-white text-black font-semibold text-sm hover:bg-[#E1E3E8] transition-colors cursor-pointer"
           >
-            Sign in with Shop (Demo)
+            Sign in as Alex Mercer (2 orders · CAD)
           </button>
+          <div className="grid grid-cols-2 gap-2">
+            <button
+              type="button"
+              onClick={() => signInDemo('maya.lin@revora.demo', 'RevoraDemo!2026')}
+              className="min-h-[40px] border border-[#26262E] text-xs text-[#EDEEF1] hover:border-white transition-colors cursor-pointer px-2"
+            >
+              Maya Lin (1 order · USD)
+            </button>
+            <button
+              type="button"
+              onClick={() => signInDemo('liam.vance@revora.demo', 'RevoraDemo!2026')}
+              className="min-h-[40px] border border-[#26262E] text-xs text-[#EDEEF1] hover:border-white transition-colors cursor-pointer px-2"
+            >
+              Liam Vance (0 orders · GBP)
+            </button>
+          </div>
 
           <div className="text-center text-xs text-[#A4A8B4] font-accent uppercase tracking-[0.1em]">
             Or continue with email
@@ -72,6 +89,20 @@ export const AccountView: React.FC<AccountViewProps> = ({ isLogin = false }) => 
                 onChange={(e) => setEmailInput(e.target.value)}
                 placeholder="you@example.com"
                 aria-invalid={emailErr ? 'true' : undefined}
+                className="w-full min-h-[46px] bg-[#0B0B0D] border border-[#26262E] focus:border-white px-3.5 text-sm text-white"
+              />
+            </div>
+            <div>
+              <label htmlFor="login-password" className="block text-xs font-semibold text-[#EDEEF1] mb-1.5">
+                Password
+              </label>
+              <input
+                id="login-password"
+                type="password"
+                autoComplete="current-password"
+                value={passwordInput}
+                onChange={(e) => setPasswordInput(e.target.value)}
+                placeholder="RevoraDemo!2026"
                 className="w-full min-h-[46px] bg-[#0B0B0D] border border-[#26262E] focus:border-white px-3.5 text-sm text-white"
               />
               {emailErr && (

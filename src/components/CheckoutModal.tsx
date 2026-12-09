@@ -1,8 +1,146 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
-import { CheckCircle2, CreditCard, Lock, Package, ShieldCheck, Truck, X } from 'lucide-react';
+import { AlertCircle, CheckCircle2, CreditCard, Loader2, Lock, Package, ShieldCheck, Truck, X } from 'lucide-react';
+import { loadStripe } from '@stripe/stripe-js';
+import { CardElement, Elements, useElements, useStripe } from '@stripe/react-stripe-js';
+import { PayPalButtons, PayPalScriptProvider } from '@paypal/react-paypal-js';
 import { SimulatedOrder, useStore } from '../context/StoreContext';
 import { ProductVisual } from './ProductVisual';
+
+const stripePublishableKey = import.meta.env.VITE_STRIPE_PUBLISHABLE_KEY || '';
+const stripePromise = stripePublishableKey ? loadStripe(stripePublishableKey) : null;
+const paypalClientId = import.meta.env.VITE_PAYPAL_CLIENT_ID || '';
+
+type PaymentProvider = 'stripe' | 'paypal';
+
+interface StripeCardFormProps {
+  amount: number;
+  currencyCode: string;
+  formattedAmount: string;
+  customerName: string;
+  email: string;
+  onBack: () => void;
+  onSuccess: (methodLabel: string) => void;
+}
+
+const StripeCardForm: React.FC<StripeCardFormProps> = ({
+  amount,
+  currencyCode,
+  formattedAmount,
+  customerName,
+  email,
+  onBack,
+  onSuccess,
+}) => {
+  const stripe = useStripe();
+  const elements = useElements();
+  const [processing, setProcessing] = useState(false);
+  const [errorMsg, setErrorMsg] = useState('');
+
+  const handleStripeSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!stripe || !elements) return;
+
+    const cardElement = elements.getElement(CardElement);
+    if (!cardElement) return;
+
+    setProcessing(true);
+    setErrorMsg('');
+
+    try {
+      const res = await fetch('/api/create-payment-intent', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          amount,
+          currency: currencyCode.toLowerCase(),
+          metadata: { customerName, email },
+        }),
+      });
+
+      const data = await res.json();
+      if (!res.ok || !data.clientSecret) {
+        throw new Error(data.error || 'Unable to initialize Stripe payment.');
+      }
+
+      const result = await stripe.confirmCardPayment(data.clientSecret, {
+        payment_method: {
+          card: cardElement,
+          billing_details: { name: customerName, email },
+        },
+      });
+
+      if (result.error) {
+        throw new Error(result.error.message || 'Card payment failed.');
+      }
+
+      if (result.paymentIntent?.status === 'succeeded') {
+        onSuccess(`Stripe (${result.paymentIntent.id.slice(-8)})`);
+      } else {
+        throw new Error('Payment did not complete. Please try again.');
+      }
+    } catch (err: unknown) {
+      setErrorMsg(err instanceof Error ? err.message : 'Payment failed.');
+    } finally {
+      setProcessing(false);
+    }
+  };
+
+  return (
+    <form onSubmit={handleStripeSubmit} className="space-y-4">
+      <div className="border border-[#26262E] bg-[#0B0B0D] p-3.5">
+        <CardElement
+          options={{
+            style: {
+              base: {
+                color: '#FFFFFF',
+                fontFamily: 'system-ui, -apple-system, sans-serif',
+                fontSize: '14px',
+                '::placeholder': { color: '#6E7280' },
+              },
+              invalid: { color: '#FF8FA0' },
+            },
+          }}
+        />
+      </div>
+
+      {errorMsg && (
+        <div className="border border-[#FF8FA0]/40 bg-[#FF8FA0]/10 p-3 text-xs text-[#FF8FA0] flex items-center gap-2">
+          <AlertCircle className="w-4 h-4 shrink-0" />
+          <span>{errorMsg}</span>
+        </div>
+      )}
+
+      <div className="flex flex-wrap gap-3">
+        <button
+          type="button"
+          onClick={onBack}
+          disabled={processing}
+          className="min-h-[46px] px-5 border border-[#26262E] bg-[#141418] text-sm font-semibold text-[#EDEEF1] hover:border-[#A4A8B4] cursor-pointer disabled:opacity-50"
+        >
+          Back
+        </button>
+        <button
+          type="submit"
+          disabled={!stripe || processing}
+          className="flex-1 min-h-[46px] bg-white text-black font-semibold text-sm hover:bg-[#E1E3E8] transition-colors inline-flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
+        >
+          {processing ? (
+            <>
+              <Loader2 className="w-4 h-4 animate-spin" />
+              Processing...
+            </>
+          ) : (
+            <>
+              <ShieldCheck className="w-4 h-4" />
+              Pay {formattedAmount} with Stripe
+            </>
+          )}
+        </button>
+      </div>
+    </form>
+  );
+};
 
 type CheckoutStep = 'shipping' | 'payment' | 'confirmed';
 
@@ -26,7 +164,8 @@ export const CheckoutModal: React.FC = () => {
   const [email, setEmail] = useState(demoUserEmail || 'collector@revora.com');
   const [shippingAddress, setShippingAddress] = useState('742 Horizon Blvd, Suite 4B');
   const [cityCountry, setCityCountry] = useState(`${currency.country} · M5V 2T6`);
-  const [paymentMethod, setPaymentMethod] = useState('Credit Card (•••• 4242)');
+  const [paymentMethod, setPaymentMethod] = useState<PaymentProvider>('stripe');
+  const [paypalError, setPaypalError] = useState('');
   const [formError, setFormError] = useState('');
   const [confirmedOrder, setConfirmedOrder] = useState<SimulatedOrder | null>(null);
 
@@ -49,17 +188,26 @@ export const CheckoutModal: React.FC = () => {
     setStep('payment');
   };
 
-  const handleConfirmOrder = () => {
+  const handleConfirmOrder = (resolvedMethod: string) => {
     const order = placeSimulatedOrder({
       customerName: customerName.trim(),
       email: email.trim(),
       shippingAddress: shippingAddress.trim(),
       cityCountry: cityCountry.trim() || currency.country,
-      paymentMethod,
+      paymentMethod: resolvedMethod,
     });
     setConfirmedOrder(order);
     setStep('confirmed');
   };
+
+  const paypalOptions = useMemo(
+    () => ({
+      clientId: paypalClientId,
+      currency: currency.code,
+      intent: 'capture',
+    }),
+    [currency.code]
+  );
 
   return (
     <AnimatePresence>
@@ -245,35 +393,42 @@ export const CheckoutModal: React.FC = () => {
 
               {step === 'payment' && (
                 <div className="space-y-5 max-w-xl mx-auto">
-                  <div className="border border-[#3A3A46] bg-[#141418] p-3.5 text-xs text-[#EDEEF1]">
-                    <span className="font-accent uppercase text-[#FF8FA0] mr-2">Demo Mode</span>
-                    No real payment is charged. Completing this step generates a sample order receipt and tracking timeline in your Account.
-                  </div>
-
                   <div>
                     <div className="text-xs font-semibold text-white mb-2.5">Select payment method</div>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                      {[
-                        'Credit Card (•••• 4242)',
-                        'Apple Pay Express',
-                        'Google Pay Express',
-                        'Shop Pay Installments',
-                      ].map((method) => (
-                        <button
-                          key={method}
-                          type="button"
-                          onClick={() => setPaymentMethod(method)}
-                          aria-pressed={paymentMethod === method}
-                          className={`p-3.5 border text-left text-xs sm:text-sm font-semibold flex items-center gap-2.5 transition-colors cursor-pointer ${
-                            paymentMethod === method
-                              ? 'border-white bg-[#1C1C22] text-white'
-                              : 'border-[#26262E] bg-[#0B0B0D] text-[#A4A8B4] hover:border-[#3A3A46]'
-                          }`}
-                        >
-                          <CreditCard className="w-4 h-4 shrink-0" />
-                          <span>{method}</span>
-                        </button>
-                      ))}
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setPaymentMethod('stripe');
+                          setPaypalError('');
+                        }}
+                        aria-pressed={paymentMethod === 'stripe'}
+                        className={`p-3.5 border text-left text-xs sm:text-sm font-semibold flex items-center gap-2.5 transition-colors cursor-pointer ${
+                          paymentMethod === 'stripe'
+                            ? 'border-white bg-[#1C1C22] text-white'
+                            : 'border-[#26262E] bg-[#0B0B0D] text-[#A4A8B4] hover:border-[#3A3A46]'
+                        }`}
+                      >
+                        <CreditCard className="w-4 h-4 shrink-0" />
+                        <span>Credit / Debit Card (Stripe)</span>
+                      </button>
+
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setPaymentMethod('paypal');
+                          setPaypalError('');
+                        }}
+                        aria-pressed={paymentMethod === 'paypal'}
+                        className={`p-3.5 border text-left text-xs sm:text-sm font-semibold flex items-center gap-2.5 transition-colors cursor-pointer ${
+                          paymentMethod === 'paypal'
+                            ? 'border-white bg-[#1C1C22] text-white'
+                            : 'border-[#26262E] bg-[#0B0B0D] text-[#A4A8B4] hover:border-[#3A3A46]'
+                        }`}
+                      >
+                        <ShieldCheck className="w-4 h-4 shrink-0" />
+                        <span>PayPal</span>
+                      </button>
                     </div>
                   </div>
 
@@ -296,23 +451,89 @@ export const CheckoutModal: React.FC = () => {
                     </div>
                   </div>
 
-                  <div className="flex flex-wrap gap-3">
-                    <button
-                      type="button"
-                      onClick={() => setStep('shipping')}
-                      className="min-h-[46px] px-5 border border-[#26262E] bg-[#141418] text-sm font-semibold text-[#EDEEF1] hover:border-[#A4A8B4] cursor-pointer"
-                    >
-                      Back
-                    </button>
-                    <button
-                      type="button"
-                      onClick={handleConfirmOrder}
-                      className="flex-1 min-h-[46px] bg-white text-black font-semibold text-sm hover:bg-[#E1E3E8] transition-colors inline-flex items-center justify-center gap-2 cursor-pointer"
-                    >
-                      <ShieldCheck className="w-4 h-4" />
-                      Place demo order — {formatPrice(cartTotals.saleTotal)}
-                    </button>
-                  </div>
+                  {paymentMethod === 'stripe' && (
+                    stripePromise ? (
+                      <Elements stripe={stripePromise}>
+                        <StripeCardForm
+                          amount={cartTotals.saleTotal}
+                          currencyCode={currency.code}
+                          formattedAmount={formatPrice(cartTotals.saleTotal)}
+                          customerName={customerName}
+                          email={email}
+                          onBack={() => setStep('shipping')}
+                          onSuccess={handleConfirmOrder}
+                        />
+                      </Elements>
+                    ) : (
+                      <div className="border border-[#FF8FA0]/40 bg-[#FF8FA0]/10 p-3 text-xs text-[#FF8FA0]">
+                        Stripe publishable key is not configured.
+                      </div>
+                    )
+                  )}
+
+                  {paymentMethod === 'paypal' && (
+                    <div className="space-y-3">
+                      {paypalError && (
+                        <div className="border border-[#FF8FA0]/40 bg-[#FF8FA0]/10 p-3 text-xs text-[#FF8FA0] flex items-center gap-2">
+                          <AlertCircle className="w-4 h-4 shrink-0" />
+                          <span>{paypalError}</span>
+                        </div>
+                      )}
+
+                      {paypalClientId ? (
+                        <PayPalScriptProvider options={paypalOptions}>
+                          <PayPalButtons
+                            style={{ layout: 'vertical', color: 'gold', shape: 'rect', label: 'paypal' }}
+                            createOrder={async () => {
+                              setPaypalError('');
+                              const res = await fetch('/api/paypal/create-order', {
+                                method: 'POST',
+                                headers: { 'Content-Type': 'application/json' },
+                                body: JSON.stringify({
+                                  amount: cartTotals.saleTotal,
+                                  currency: currency.code,
+                                }),
+                              });
+                              const data = await res.json();
+                              if (!res.ok || !data.id) {
+                                throw new Error(data.error || 'Failed to create PayPal order');
+                              }
+                              return data.id;
+                            }}
+                            onApprove={async (data) => {
+                              const res = await fetch('/api/paypal/capture-order', {
+                                method: 'POST',
+                                headers: { 'Content-Type': 'application/json' },
+                                body: JSON.stringify({ orderID: data.orderID }),
+                              });
+                              const captureData = await res.json();
+                              if (!res.ok) {
+                                throw new Error(captureData.error || 'Failed to capture PayPal payment');
+                              }
+                              handleConfirmOrder(`PayPal (${captureData.id})`);
+                            }}
+                            onError={(err) => {
+                              setPaypalError(
+                                err instanceof Error ? err.message : 'PayPal checkout encountered an error.'
+                              );
+                            }}
+                          />
+                        </PayPalScriptProvider>
+                      ) : (
+                        <div className="border border-[#FF8FA0]/40 bg-[#FF8FA0]/10 p-3 text-xs text-[#FF8FA0]">
+                          PayPal client ID is not configured.
+                        </div>
+                      )}
+
+                      <button
+                        type="button"
+                        onClick={() => setStep('shipping')}
+                        className="w-full min-h-[42px] px-5 border border-[#26262E] bg-[#141418] text-sm font-semibold text-[#EDEEF1] hover:border-[#A4A8B4] cursor-pointer"
+                      >
+                        Back to shipping
+                      </button>
+                    </div>
+                  )}
                 </div>
               )}
 

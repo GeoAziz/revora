@@ -3,8 +3,6 @@ import { motion } from 'motion/react';
 import { ArrowRight, CheckCircle2, Star } from 'lucide-react';
 import {
   REV_CONFIG,
-  REV_PRODUCTS,
-  REV_REVIEWS,
   VehicleCategory,
 } from '../data/revoraData';
 import { useStore } from '../context/StoreContext';
@@ -22,16 +20,16 @@ const CATEGORIES: Array<{ key: VehicleCategory | 'all'; label: string }> = [
 ];
 
 export const HomeView: React.FC = () => {
-  const { navigate, formatPrice } = useStore();
+  const { navigate, formatPrice, products, reviews } = useStore();
   const [selectedCat, setSelectedCat] = useState<VehicleCategory | 'all'>('all');
 
-  const flagship = REV_PRODUCTS.find((p) => p.handle === 'mist-supercar') || REV_PRODUCTS[0];
+  const flagship = products.find((p) => p.handle === 'mist-supercar') || products[0];
   const flagshipVariant = getFirstAvailableVariant(flagship);
 
   const showcaseProducts =
     selectedCat === 'all'
-      ? REV_PRODUCTS.slice(0, 6)
-      : REV_PRODUCTS.filter((p) => p.category === selectedCat);
+      ? products.slice(0, 6)
+      : products.filter((p) => p.category === selectedCat);
 
   return (
     <div>
@@ -65,7 +63,7 @@ export const HomeView: React.FC = () => {
                   onClick={() => navigate('/collections/all-models')}
                   className="min-h-[46px] px-6 bg-white text-black font-semibold text-sm hover:bg-[#E1E3E8] transition-colors inline-flex items-center justify-center gap-2 cursor-pointer whitespace-nowrap"
                 >
-                  Shop all {REV_PRODUCTS.length} models
+                  Shop all {products.length} models
                   <ArrowRight className="w-4 h-4" />
                 </button>
                 <button
@@ -194,7 +192,7 @@ export const HomeView: React.FC = () => {
               onClick={() => navigate('/collections/all-models')}
               className="min-h-[42px] px-4 bg-[#141418] border border-[#26262E] hover:border-[#A4A8B4] text-sm font-semibold text-white transition-colors cursor-pointer whitespace-nowrap"
             >
-              View all {REV_PRODUCTS.length}
+              View all {products.length}
             </button>
           </div>
 
@@ -302,7 +300,7 @@ export const HomeView: React.FC = () => {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-            {REV_REVIEWS.slice(0, 3).map((review) => (
+            {reviews.slice(0, 3).map((review) => (
               <div key={review.id} className="border border-[#26262E] bg-[#0B0B0D] p-5 flex flex-col">
                 <div className="flex items-center justify-between gap-2 text-xs">
                   <span className="text-[#f5b942] tracking-wider" aria-label={`${review.rating} out of 5 stars`}>

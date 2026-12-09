@@ -1,6 +1,6 @@
 import React, { useMemo } from 'react';
 import { LayoutGrid, Rows2, SlidersHorizontal, X } from 'lucide-react';
-import { REV_CONFIG, REV_PRODUCTS, VehicleCategory } from '../data/revoraData';
+import { REV_CONFIG, VehicleCategory } from '../data/revoraData';
 import { SortOption, useStore } from '../context/StoreContext';
 import { getProductUnitPriceCad } from '../utils/pricing';
 import { ProductCard } from '../components/ProductCard';
@@ -35,13 +35,14 @@ export const CollectionView: React.FC<CollectionViewProps> = ({ isAllProducts = 
     altGrid,
     toggleAltGrid,
     openOverlay,
+    products,
   } = useStore();
 
   const defaultSort: SortOption = isAllProducts ? 'alpha-asc' : 'featured';
   const activeSort: SortOption = sortBy || defaultSort;
 
   const filteredProducts = useMemo(() => {
-    let list = [...REV_PRODUCTS];
+    let list = [...products];
     if (filterAvail === 'in') list = list.filter((p) => p.variants.some((v) => v.available));
     if (filterAvail === 'out') list = list.filter((p) => p.variants.some((v) => !v.available));
     if (filterCategory !== 'all') list = list.filter((p) => p.category === filterCategory);

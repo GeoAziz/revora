@@ -27,9 +27,11 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({ handle }) 
     toggleGarage,
     isInCompare,
     toggleCompare,
+    products,
+    reviews,
   } = useStore();
 
-  const product = useMemo(() => REV_PRODUCTS.find((p) => p.handle === handle), [handle]);
+  const product = useMemo(() => products.find((p) => p.handle === handle), [products, handle]);
 
   const initialVariantIdx = useMemo(() => {
     if (!product) return 0;
@@ -88,13 +90,13 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({ handle }) 
   const pricing = calcQtyPricingCad(qty);
   const bundleDisplayQty = Math.max(2, qty);
   const bundlePricing = calcQtyPricingCad(bundleDisplayQty);
-  const siblings = REV_PRODUCTS.filter((p) => p.handle !== product.handle);
+  const siblings = products.filter((p) => p.handle !== product.handle);
   const saved = isInGarage(product.handle);
   const compared = isInCompare(product.handle);
 
   const relatedReviews = useMemo(() => {
-    const matching = REV_REVIEWS.filter((r) => r.modelHandle === product.handle);
-    const others = REV_REVIEWS.filter((r) => r.modelHandle !== product.handle);
+    const matching = reviews.filter((r) => r.modelHandle === product.handle);
+    const others = reviews.filter((r) => r.modelHandle !== product.handle);
     return [...matching, ...others].slice(0, 3);
   }, [product.handle]);
 

@@ -44,6 +44,8 @@ export interface Product {
   eta: string;
   isV12Chrome?: boolean;
   isFlagship?: boolean;
+  saleCad?: number;
+  regCad?: number;
   engineProfile: EngineProfile;
   engineLabel: string;
   rating: number;
@@ -106,6 +108,8 @@ export const REV_PRODUCTS: Product[] = [
   {
     handle: 'muscle-coupe',
     title: 'Revora Muscle Coupe',
+    saleCad: 112.19,
+    regCad: 154.28,
     category: 'Muscle',
     seriesCode: 'Series 01',
     featuredOrder: 1,
@@ -165,6 +169,8 @@ export const REV_PRODUCTS: Product[] = [
   {
     handle: 'autobahn-sedan',
     title: 'Revora Autobahn Sedan',
+    saleCad: 105.18,
+    regCad: 147.27,
     category: 'Supercar',
     seriesCode: 'Series 02',
     featuredOrder: 2,
@@ -232,6 +238,8 @@ export const REV_PRODUCTS: Product[] = [
   {
     handle: 'jdm-widebody',
     title: 'Revora JDM Widebody',
+    saleCad: 119.20,
+    regCad: 161.29,
     category: 'JDM',
     seriesCode: 'Series 03',
     featuredOrder: 3,
@@ -283,6 +291,8 @@ export const REV_PRODUCTS: Product[] = [
   {
     handle: 'v12-supercar',
     title: 'Revora V12 Supercar',
+    saleCad: 133.23,
+    regCad: 175.32,
     category: 'Supercar',
     seriesCode: 'Series 04',
     featuredOrder: 4,
@@ -343,6 +353,8 @@ export const REV_PRODUCTS: Product[] = [
   {
     handle: 'mist-supercar',
     title: 'Revora V12 Chrome',
+    saleCad: 140.25,
+    regCad: 182.33,
     category: 'Hypercar',
     seriesCode: 'Flagship Edition',
     featuredOrder: 5,
@@ -409,6 +421,8 @@ export const REV_PRODUCTS: Product[] = [
   {
     handle: 'v16-hyper-gt',
     title: 'Revora V16 Hyper GT',
+    saleCad: 140.25,
+    regCad: 182.33,
     category: 'Hypercar',
     seriesCode: 'Series 05',
     featuredOrder: 6,
@@ -476,6 +490,8 @@ export const REV_PRODUCTS: Product[] = [
   {
     handle: 'track-hypercar',
     title: 'Revora Track Hypercar',
+    saleCad: 126.21,
+    regCad: 168.30,
     category: 'Hypercar',
     seriesCode: 'Series 06',
     featuredOrder: 7,
@@ -536,6 +552,8 @@ export const REV_PRODUCTS: Product[] = [
   {
     handle: 'night-tank',
     title: 'Revora Night Tank',
+    saleCad: 119.20,
+    regCad: 161.29,
     category: 'Classic & Special',
     seriesCode: 'Tactical Edition',
     featuredOrder: 8,
@@ -580,6 +598,8 @@ export const REV_PRODUCTS: Product[] = [
   {
     handle: '80s-wedge',
     title: 'Revora 80s Wedge',
+    saleCad: 98.16,
+    regCad: 140.25,
     category: 'Classic & Special',
     seriesCode: 'Heritage 88',
     featuredOrder: 9,
@@ -639,6 +659,8 @@ export const REV_PRODUCTS: Product[] = [
   {
     handle: 'street-legend',
     title: 'Revora Street Legend',
+    saleCad: 105.18,
+    regCad: 147.27,
     category: 'JDM',
     seriesCode: 'Midnight Spec',
     featuredOrder: 10,
@@ -690,6 +712,8 @@ export const REV_PRODUCTS: Product[] = [
   {
     handle: 'drift-coupe',
     title: 'Revora Drift Coupe',
+    saleCad: 98.16,
+    regCad: 140.25,
     category: 'JDM',
     seriesCode: 'Touge Spec',
     featuredOrder: 11,

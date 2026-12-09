@@ -26,8 +26,8 @@ export function getFirstAvailableVariant(product: Product): ProductVariant {
   return product.variants.find((v) => v.available) || product.variants[0];
 }
 
-export function getProductUnitPriceCad(_product: Product): number {
-  return REV_CONFIG.unitSaleCad;
+export function getProductUnitPriceCad(product: Product): number {
+  return product.saleCad ?? REV_CONFIG.unitSaleCad;
 }
 
 export function calcQtyPricingCad(qty: number): PricingBreakdown {
