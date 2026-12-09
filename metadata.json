@@ -1,0 +1,6 @@
+{
+  "name": "Revora — 1:24 Die-Cast Scale Models",
+  "description": "Precision 1:24 die-cast collector cars featuring ultrasonic cool-water exhaust mist, LED lights, and authentic engine sound.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,153 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Exo 2", "Segoe UI", Arial, sans-serif;
+  --font-body: "Manrope", "Segoe UI", Arial, sans-serif;
+  --font-accent: "Chakra Petch", "Segoe UI", Arial, sans-serif;
+  --color-obsidian: #000000;
+  --color-surface: #0b0b0d;
+  --color-surface-2: #141418;
+  --color-surface-3: #1c1c22;
+  --color-border-subtle: #26262e;
+  --color-border-strong: #3a3a46;
+  --color-ink: #edeef1;
+  --color-ink-muted: #a4a8b4;
+  --color-crimson: #c8102e;
+  --color-crimson-hover: #e0183a;
+  --color-crimson-soft: #ff8fa0;
+  --color-emerald-ok: #4ade80;
+}
+
+:root {
+  color-scheme: dark;
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+}
+
+html {
+  overflow-x: clip;
+  scroll-padding-top: 84px;
+  -webkit-text-size-adjust: 100%;
+  background-color: #000000;
+  color: #edeef1;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  background-color: #000000;
+  color: #edeef1;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-accent {
+  font-family: var(--font-accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 2px;
+}
+
+/* Marquee */
+@keyframes revora-marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.revora-marquee-track {
+  display: inline-flex;
+  align-items: center;
+  will-change: transform;
+  animation: revora-marquee 30s linear infinite;
+}
+
+.revora-marquee-bar:hover .revora-marquee-track,
+.revora-marquee-bar.is-paused .revora-marquee-track {
+  animation-play-state: paused;
+}
+
+/* Exhaust Mist Plume Animation (GPU-composited only) */
+@keyframes mist-rise {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0) scale(0.45);
+  }
+  20% {
+    opacity: 0.65;
+  }
+  70% {
+    opacity: 0.35;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--mist-dx, 26px), -95px, 0) scale(2.15);
+  }
+}
+
+.mist-particle {
+  animation: mist-rise var(--mist-dur, 2.4s) cubic-bezier(0.16, 1, 0.3, 1) infinite;
+  animation-delay: var(--mist-delay, 0s);
+  will-change: transform, opacity;
+}
+
+@keyframes rev-pulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.8;
+  }
+  50% {
+    transform: scale(1.06);
+    opacity: 1;
+  }
+}
+
+.led-glow-pulse {
+  animation: rev-pulse 1.8s ease-in-out infinite;
+}
+
+/* Scrollbar refinement for dark showroom */
+.revora-scroll::-webkit-scrollbar {
+  height: 6px;
+  width: 6px;
+}
+.revora-scroll::-webkit-scrollbar-track {
+  background: #0b0b0d;
+}
+.revora-scroll::-webkit-scrollbar-thumb {
+  background: #2c2c36;
+}
+.revora-scroll::-webkit-scrollbar-thumb:hover {
+  background: #464654;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .revora-marquee-track {
+    animation: none;
+  }
+  .mist-particle,
+  .led-glow-pulse {
+    animation: none;
+  }
+}

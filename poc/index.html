@@ -1,0 +1,2915 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#000000" />
+  <title>Revora — 1:24 Die-Cast Scale Models</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Exo+2:ital,wght@0,700;1,800&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+:root {
+  color-scheme: dark;
+  --bg: #000000;
+  --surface: #0b0b0d;
+  --surface-2: #141418;
+  --surface-3: #1c1c22;
+  --border: #26262e;
+  --border-strong: #3a3a46;
+  --text: rgb(237, 238, 241);
+  --text-muted: #a4a8b4;
+  --accent-red: rgb(200, 16, 46);
+  --accent-red-hover: rgb(224, 24, 58);
+  --accent-pink: #ff8fa0;
+  --success: #4ade80;
+  --white: #ffffff;
+  --font-body: 'Manrope', 'Segoe UI', Arial, sans-serif;
+  --font-display: 'Exo 2', 'Segoe UI', Arial, sans-serif;
+  --font-accent: 'Chakra Petch', 'Segoe UI', Arial, sans-serif;
+  --container-max: 1560px;
+  --radius: 0px;
+  --radius-pill: 999px;
+  --header-h: 56px;
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  overflow-x: clip;
+  scroll-padding-top: calc(var(--header-h) + 16px);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.55;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: rgba(255, 255, 255, 0.12);
+}
+@media (min-width: 768px) {
+  :root { --header-h: 64px; }
+  body { font-size: 17px; }
+}
+@media (min-width: 1024px) {
+  :root { --header-h: 68px; }
+}
+
+a { color: inherit; text-decoration: none; touch-action: manipulation; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; background: none; border: none; touch-action: manipulation; }
+input, select, textarea { font-size: 16px; }
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, [tabindex]:focus-visible {
+  outline: 2px solid var(--white);
+  outline-offset: 2px;
+}
+img { display: block; max-width: 100%; }
+
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+}
+
+.skip-link {
+  position: absolute; left: -9999px; top: 0;
+  background: var(--white); color: var(--bg);
+  padding: 10px 16px; font-weight: 700; z-index: 9999;
+}
+.skip-link:focus { left: 12px; top: 12px; }
+
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding-left: max(12px, var(--safe-left));
+  padding-right: max(12px, var(--safe-right));
+}
+@media (min-width: 375px) {
+  .container {
+    padding-left: max(16px, var(--safe-left));
+    padding-right: max(16px, var(--safe-right));
+  }
+}
+@media (min-width: 768px) {
+  .container {
+    padding-left: max(24px, var(--safe-left));
+    padding-right: max(24px, var(--safe-right));
+  }
+}
+@media (min-width: 1280px) {
+  .container {
+    padding-left: max(32px, var(--safe-left));
+    padding-right: max(32px, var(--safe-right));
+  }
+}
+
+/* Announcement Marquee */
+.marquee-bar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  font-family: var(--font-accent);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  min-height: 36px;
+}
+@media (min-width: 768px) { .marquee-bar { font-size: 12px; } }
+.marquee-viewport {
+  flex: 1;
+  overflow: hidden;
+  white-space: nowrap;
+  padding: 8px 0;
+}
+.marquee-track {
+  display: inline-flex;
+  align-items: center;
+  will-change: transform;
+  animation: marquee 28s linear infinite;
+}
+.marquee-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 24px;
+  padding-right: 24px;
+}
+@media (min-width: 768px) {
+  .marquee-group { gap: 40px; padding-right: 40px; }
+}
+.marquee-bar:hover .marquee-track,
+.marquee-bar.paused .marquee-track { animation-play-state: paused; }
+.marquee-toggle {
+  flex: 0 0 auto;
+  display: inline-flex; align-items: center; justify-content: center;
+  min-width: 44px; min-height: 36px;
+  background: var(--surface);
+  border-left: 1px solid var(--border);
+  color: var(--text-muted);
+  font-size: 12px;
+}
+.marquee-toggle:hover { color: var(--white); background: var(--surface-2); }
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .marquee-viewport { white-space: normal; padding: 8px 12px; }
+  .marquee-track { animation: none; display: flex; justify-content: center; flex-wrap: wrap; }
+  .marquee-group { flex-wrap: wrap; justify-content: center; gap: 6px 14px; padding-right: 0; }
+  .marquee-group[aria-hidden="true"] { display: none; }
+  .marquee-toggle { display: none; }
+}
+
+/* Header */
+.site-header {
+  position: sticky; top: 0; z-index: 40;
+  background: rgba(0, 0, 0, 0.92);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+}
+@media (max-height: 480px) and (orientation: landscape) {
+  .site-header { position: relative; }
+}
+.header-inner {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 8px; height: var(--header-h);
+}
+.header-left { display: flex; align-items: center; gap: 6px; min-width: 0; }
+@media (min-width: 768px) { .header-left { gap: 14px; } }
+.brand-wordmark {
+  font-family: var(--font-display);
+  font-size: 20px; font-weight: 800; font-style: italic;
+  letter-spacing: 0.04em; text-transform: uppercase;
+  line-height: 1; white-space: nowrap;
+  display: inline-flex; align-items: center; min-height: 44px;
+}
+@media (min-width: 480px) { .brand-wordmark { font-size: 24px; } }
+
+.nav-links { display: none; align-items: center; gap: 22px; font-size: 14px; }
+.nav-links a { padding: 10px 2px; color: var(--text-muted); transition: color 0.15s; }
+.nav-links a:hover, .nav-links a.active {
+  color: var(--white); text-decoration: underline; text-underline-offset: 6px;
+}
+
+.header-actions { display: flex; align-items: center; gap: 2px; flex-shrink: 0; }
+@media (min-width: 768px) { .header-actions { gap: 4px; } }
+.icon-btn.header-desktop-only { display: none; }
+@media (min-width: 768px) { .icon-btn.header-desktop-only { display: inline-flex; } }
+
+.icon-btn {
+  position: relative;
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  min-width: 44px; min-height: 44px;
+  padding: 8px; border: 1px solid transparent; font-size: 13px;
+  transition: background 0.15s, border-color 0.15s;
+}
+.icon-btn:hover { border-color: var(--border); background: var(--surface-2); }
+.cart-btn-label { display: none; }
+@media (min-width: 1024px) { .cart-btn-label { display: inline; } }
+.cart-badge {
+  background: var(--accent-red); color: var(--white);
+  font-size: 11px; font-weight: 700; min-width: 18px; height: 18px;
+  border-radius: 999px; display: inline-flex; align-items: center; justify-content: center; padding: 0 5px;
+}
+.header-cart-btn .cart-badge {
+  position: absolute; top: 4px; right: 2px;
+}
+@media (min-width: 1024px) {
+  .header-cart-btn .cart-badge { position: static; }
+}
+.currency-flag {
+  display: inline-block; width: 20px; height: 14px; overflow: hidden;
+  border: 1px solid rgba(255,255,255,.22); border-radius: 2px; flex-shrink: 0;
+}
+.currency-flag svg { display: block; width: 100%; height: 100%; }
+.currency-chevron { width: 0; height: 0; border: 4px solid transparent; border-top-color: currentColor; border-bottom: 0; }
+.mobile-menu-btn { display: inline-flex; }
+@media (min-width: 1024px) {
+  .nav-links { display: flex; }
+  .mobile-menu-btn { display: none; }
+}
+
+/* Typography & Buttons */
+h1, h2, h3 { font-family: var(--font-display); margin: 0; font-weight: 700; }
+.page-h1 {
+  font-size: clamp(1.625rem, 4.5vw, 3rem);
+  line-height: 1.06;
+  letter-spacing: -0.02em;
+}
+.section-h2 {
+  font-size: clamp(1.25rem, 3vw, 1.75rem);
+  line-height: 1.15;
+}
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 44px; padding: 10px 18px; font-weight: 600; font-size: 14px;
+  border: 1px solid var(--border); transition: background 0.15s, border-color 0.15s, color 0.15s;
+  text-align: center;
+}
+.btn-primary { background: var(--white); color: var(--bg); border-color: var(--white); }
+.btn-primary:hover { background: #e1e3e8; }
+.btn-red { background: var(--accent-red); color: var(--white); border-color: var(--accent-red); }
+.btn-red:hover { background: var(--accent-red-hover); }
+.btn-ghost { background: var(--surface-2); color: var(--text); border-color: var(--border); }
+.btn-ghost:hover { border-color: var(--text-muted); background: var(--surface-3); }
+.btn:disabled { opacity: 0.55; cursor: not-allowed; }
+
+.sale-pill {
+  display: inline-block; background: var(--accent-red); color: var(--white);
+  font-family: var(--font-accent); font-size: 11px; font-weight: 700;
+  letter-spacing: 0.06em; text-transform: uppercase;
+  padding: 3px 8px; border-radius: var(--radius-pill);
+  line-height: 1.3;
+}
+.poc-notice {
+  border: 1px solid var(--border-strong);
+  background: var(--surface-2);
+  padding: 12px 14px;
+  font-size: 13px;
+  color: var(--text);
+  margin-top: 12px;
+}
+.poc-notice strong { color: var(--white); }
+.poc-badge {
+  display: inline-block;
+  font-family: var(--font-accent);
+  font-size: 10px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+  padding: 2px 6px; margin-right: 6px;
+  background: var(--surface-3); border: 1px solid var(--border-strong); color: var(--accent-pink);
+}
+
+/* Homepage */
+.home-hero {
+  padding: 24px 0 32px;
+  border-bottom: 1px solid var(--border);
+}
+@media (min-width: 1024px) { .home-hero { padding: 48px 0 56px; } }
+.home-hero-grid {
+  display: grid; gap: 24px; align-items: center;
+  grid-template-columns: 1fr;
+}
+@media (min-width: 1024px) {
+  .home-hero-grid { grid-template-columns: 1.05fr 0.95fr; gap: 40px; }
+}
+.hero-eyebrow {
+  font-family: var(--font-accent); font-size: 12px; font-weight: 700;
+  letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent-pink);
+  margin-bottom: 10px;
+}
+.hero-copy { color: var(--text-muted); margin: 14px 0 22px; max-width: 52ch; }
+.hero-ctas { display: flex; flex-wrap: wrap; gap: 10px; }
+.hero-ctas .btn { flex: 1 1 160px; }
+@media (min-width: 640px) { .hero-ctas .btn { flex: 0 0 auto; } }
+.hero-feature-card {
+  border: 1px solid var(--border); background: var(--surface);
+  overflow: hidden;
+}
+.hero-feature-media { position: relative; aspect-ratio: 4 / 3; background: var(--surface-2); }
+@media (min-width: 1024px) { .hero-feature-media { aspect-ratio: 1 / 1; } }
+.hero-feature-meta {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 12px 14px; border-top: 1px solid var(--border); font-size: 14px;
+}
+
+.value-strip {
+  display: grid; gap: 12px; grid-template-columns: 1fr;
+  padding: 24px 0; border-bottom: 1px solid var(--border);
+}
+@media (min-width: 640px) { .value-strip { grid-template-columns: repeat(3, 1fr); } }
+.value-card {
+  border: 1px solid var(--border); background: var(--surface); padding: 14px 16px;
+}
+.value-card strong { display: block; font-size: 14px; margin-bottom: 4px; }
+.value-card span { font-size: 13px; color: var(--text-muted); }
+
+.home-section { padding: 32px 0; }
+.section-head {
+  display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between;
+  gap: 12px; margin-bottom: 18px;
+}
+
+/* Collection Page & Mobile Filter Toolbar */
+.collection-head { padding: 24px 0 16px; }
+@media (min-width: 768px) { .collection-head { padding: 36px 0 20px; } }
+.collection-sub { color: var(--text-muted); margin: 8px 0 0; max-width: 62ch; font-size: 14px; }
+@media (min-width: 768px) { .collection-sub { font-size: 16px; } }
+
+.toolbar-mobile {
+  display: flex; align-items: center; gap: 8px;
+  padding: 10px 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+  margin-bottom: 12px;
+}
+.toolbar-mobile .select-input { flex: 1; min-width: 0; }
+.toolbar-desktop { display: none; }
+@media (min-width: 768px) {
+  .toolbar-mobile { display: none; }
+  .toolbar-desktop {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 12px; padding: 14px 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+    margin-bottom: 16px; font-size: 14px;
+  }
+}
+.toolbar-group { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.filter-chip {
+  border: 1px solid var(--border); background: var(--surface);
+  min-height: 44px; padding: 8px 14px; font-size: 13px;
+  display: inline-flex; align-items: center; gap: 6px;
+}
+.filter-chip:hover { border-color: var(--text-muted); }
+.filter-chip.active { border-color: var(--white); background: var(--surface-3); font-weight: 600; }
+.select-input {
+  background: var(--surface); border: 1px solid var(--border);
+  min-height: 44px; padding: 8px 12px; color: var(--text);
+}
+.active-filters-bar {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 8px; margin-bottom: 16px; font-size: 13px; color: var(--text-muted);
+}
+.active-filter-pills { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.active-pill {
+  display: inline-flex; align-items: center; gap: 6px;
+  min-height: 36px; padding: 4px 10px;
+  background: var(--surface-2); border: 1px solid var(--border-strong);
+  font-size: 12px; color: var(--text);
+}
+
+/* Product Grid & Cards */
+.product-grid {
+  display: grid; gap: 10px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+@media (min-width: 375px) { .product-grid { gap: 12px; } }
+@media (min-width: 560px) { .product-grid { gap: 14px; } }
+@media (min-width: 768px) {
+  .product-grid { gap: 18px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (min-width: 1024px) {
+  .product-grid { gap: 20px; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@media (min-width: 1440px) {
+  .product-grid { gap: 22px; grid-template-columns: repeat(5, minmax(0, 1fr)); }
+}
+@media (min-width: 1920px) {
+  .product-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+}
+/* Mobile alternate grid = 1 large column; Desktop alternate = 3 cols */
+.product-grid.grid-alt { grid-template-columns: 1fr !important; gap: 18px; }
+@media (min-width: 768px) { .product-grid.grid-alt { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; } }
+@media (min-width: 1024px) { .product-grid.grid-alt { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; } }
+
+.product-card {
+  display: flex; flex-direction: column;
+  background: var(--surface); border: 1px solid var(--border);
+}
+.card-media {
+  position: relative; aspect-ratio: 1 / 1; background: var(--surface-2);
+  border-bottom: 1px solid var(--border); overflow: hidden;
+  display: flex; align-items: center; justify-content: center;
+}
+.card-media .sale-pill { position: absolute; top: 8px; left: 8px; z-index: 2; }
+.card-body {
+  display: flex; flex-direction: column; flex: 1;
+  padding: 10px; gap: 6px;
+}
+@media (min-width: 480px) { .card-body { padding: 12px; gap: 8px; } }
+.card-swatches {
+  display: flex; align-items: center; gap: 5px; min-height: 14px;
+}
+.swatch-dot {
+  width: 11px; height: 11px; border-radius: 50%;
+  border: 1px solid rgba(255,255,255,0.35); flex-shrink: 0;
+  position: relative;
+}
+.swatch-dot.out { opacity: 0.45; border-style: dashed; }
+.swatch-count { font-size: 11px; color: var(--text-muted); margin-left: 2px; }
+.card-title {
+  font-size: 14px; font-weight: 600; line-height: 1.3;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+@media (min-width: 480px) { .card-title { font-size: 15px; } }
+.price-row {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; font-size: 14px;
+}
+.price-sale { font-weight: 700; color: var(--white); }
+.price-reg { color: var(--text-muted); text-decoration: line-through; font-size: 12px; }
+.card-cta {
+  margin-top: auto; padding-top: 6px;
+}
+.card-cta .btn { width: 100%; min-height: 44px; padding: 8px 10px; font-size: 13px; }
+
+/* Placeholder Car Visual */
+.car-placeholder {
+  width: 100%; height: 100%; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; gap: 8px; padding: 12px; text-align: center;
+  background: radial-gradient(circle at 50% 45%, #1d1e26 0%, #09090b 75%);
+}
+.car-placeholder span {
+  font-family: var(--font-accent); font-size: 11px; color: var(--text-muted);
+  text-transform: uppercase; letter-spacing: 0.08em;
+}
+
+/* PDP */
+.pdp-breadcrumb {
+  display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
+  padding: 12px 0 4px; font-size: 13px; color: var(--text-muted);
+}
+.pdp-breadcrumb a { padding: 6px 0; }
+.pdp-breadcrumb a:hover { color: var(--white); text-decoration: underline; }
+.pdp-main {
+  display: grid; gap: 20px; padding: 12px 0 28px;
+  grid-template-columns: 1fr;
+}
+@media (min-width: 1024px) {
+  .pdp-main { grid-template-columns: 1.1fr 0.9fr; gap: 40px; padding: 20px 0 36px; align-items: start; }
+}
+.pdp-gallery-hero {
+  aspect-ratio: 1 / 1; background: var(--surface-2); border: 1px solid var(--border);
+  position: relative; cursor: zoom-in; overflow: hidden; touch-action: pan-y;
+}
+.pdp-zoom-hint {
+  position: absolute; bottom: 10px; right: 10px;
+  display: inline-flex; align-items: center; gap: 5px;
+  background: rgba(0, 0, 0, 0.78); border: 1px solid var(--border-strong);
+  color: var(--white); font-size: 12px; font-weight: 600;
+  padding: 6px 10px; pointer-events: none;
+}
+.pdp-swipe-dots {
+  display: flex; justify-content: center; gap: 6px; margin-top: 10px;
+}
+.pdp-swipe-dot {
+  width: 7px; height: 7px; border-radius: 50%; background: var(--border-strong);
+}
+.pdp-swipe-dot.active { background: var(--white); width: 18px; border-radius: 4px; }
+.pdp-thumbs {
+  display: flex; gap: 8px; margin-top: 10px; overflow-x: auto;
+  padding-bottom: 4px; scroll-snap-type: x proximity;
+}
+.pdp-thumb {
+  position: relative;
+  width: 60px; height: 60px; padding: 0; border: 2px solid var(--border); background: var(--surface-2);
+  flex: 0 0 auto; overflow: hidden; scroll-snap-align: start;
+}
+.pdp-thumb.active { border-color: var(--white); }
+.pdp-thumb.out::after {
+  content: 'OUT'; position: absolute; inset: auto 0 0 0;
+  background: rgba(0,0,0,0.82); color: var(--accent-pink);
+  font-size: 9px; font-weight: 700; text-align: center; padding: 2px 0;
+}
+
+.rh-store-link {
+  display: inline-flex; align-items: center; gap: 8px;
+  min-height: 44px; font-size: 14px; color: var(--text-muted);
+}
+.rh-store-link:hover { color: var(--white); }
+.stars { color: #f5b942; letter-spacing: 1px; }
+
+.variant-pills { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 18px; }
+.variant-pill {
+  display: inline-flex; align-items: center; gap: 8px;
+  min-height: 44px; padding: 8px 14px;
+  border: 1px solid var(--border); background: var(--surface); font-size: 13px;
+}
+.variant-pill:hover { border-color: var(--text-muted); }
+.variant-pill.active { border-color: var(--white); background: var(--surface-3); font-weight: 700; }
+.variant-pill.out {
+  border-style: dashed; border-color: var(--border-strong);
+  color: var(--text-muted);
+}
+.variant-pill.out .variant-name { text-decoration: line-through; }
+.variant-oos-tag {
+  font-size: 11px; color: var(--accent-pink); font-weight: 600;
+}
+
+.bundle-cards { display: grid; gap: 10px; margin: 10px 0 16px; }
+.bundle-card {
+  border: 1px solid var(--border); background: var(--surface); padding: 12px 14px;
+  min-height: 60px; display: flex; justify-content: space-between; align-items: center;
+  gap: 12px; text-align: left; width: 100%;
+}
+.bundle-card:hover { border-color: var(--text-muted); }
+.bundle-card.active { border-color: var(--white); background: var(--surface-3); }
+
+.qty-stepper {
+  display: inline-flex; align-items: center; border: 1px solid var(--border); background: var(--surface);
+  flex-shrink: 0;
+}
+.qty-stepper button {
+  min-width: 44px; min-height: 44px; font-size: 18px; font-weight: 600;
+  display: inline-flex; align-items: center; justify-content: center;
+}
+.qty-stepper button:hover:not(:disabled) { background: var(--surface-2); }
+.qty-stepper button:disabled { opacity: 0.4; cursor: not-allowed; }
+.qty-stepper span { min-width: 34px; text-align: center; font-weight: 700; font-size: 15px; }
+
+.pdp-cta-row {
+  display: flex; gap: 10px; align-items: stretch; flex-wrap: nowrap;
+}
+.pdp-cta-row .btn-primary { flex: 1; min-width: 0; }
+
+.trust-grid {
+  display: grid; grid-template-columns: 1fr; gap: 8px;
+  margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--border);
+  font-size: 13px; color: var(--text-muted);
+}
+@media (min-width: 430px) {
+  .trust-grid { grid-template-columns: repeat(3, 1fr); text-align: center; font-size: 12px; }
+}
+.trust-grid > div {
+  background: var(--surface); border: 1px solid var(--border); padding: 10px 8px;
+}
+
+.accordion-list { border-top: 1px solid var(--border); margin-top: 20px; }
+.accordion-item { border-bottom: 1px solid var(--border); }
+.accordion-btn {
+  width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 16px;
+  min-height: 52px; padding: 14px 0; font-weight: 600; font-size: 15px; text-align: left;
+}
+.accordion-icon {
+  flex: 0 0 auto; font-size: 18px; line-height: 1; transition: transform 0.2s ease;
+}
+.accordion-item.open .accordion-icon { transform: rotate(45deg); }
+.accordion-panel { padding: 0 0 16px; color: var(--text-muted); font-size: 14px; display: none; }
+.accordion-item.open .accordion-panel { display: block; }
+
+.below-fold {
+  content-visibility: auto;
+  contain-intrinsic-size: 1px 420px;
+}
+
+.cross-sell-strip {
+  display: flex; gap: 12px; overflow-x: auto; padding: 12px 0 16px;
+  scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch;
+}
+.cross-sell-card {
+  flex: 0 0 164px; border: 1px solid var(--border); background: var(--surface);
+  padding: 10px; scroll-snap-align: start; display: flex; flex-direction: column; gap: 6px;
+}
+@media (min-width: 480px) { .cross-sell-card { flex: 0 0 190px; } }
+
+.editorial-3col {
+  display: grid; gap: 14px; grid-template-columns: 1fr; margin: 20px 0;
+}
+@media (min-width: 768px) { .editorial-3col { grid-template-columns: repeat(3, 1fr); } }
+.editorial-block { border: 1px solid var(--border); background: var(--surface); padding: 18px; }
+.editorial-num { font-family: var(--font-accent); color: var(--accent-pink); font-size: 12px; font-weight: 700; }
+
+.reviews-grid { display: grid; gap: 14px; grid-template-columns: 1fr; margin-top: 14px; }
+@media (min-width: 768px) { .reviews-grid { grid-template-columns: repeat(3, 1fr); } }
+.review-card { border: 1px solid var(--border); background: var(--surface); padding: 16px; font-size: 14px; }
+
+/* Smart Sticky PDP Bottom Bar */
+.pdp-sticky-bottom {
+  position: fixed; bottom: 0; left: 0; right: 0; z-index: 35;
+  background: rgba(11, 11, 13, 0.96);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  border-top: 1px solid var(--border-strong);
+  padding: 10px max(12px, var(--safe-right)) calc(10px + var(--safe-bottom)) max(12px, var(--safe-left));
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  transform: translateY(110%);
+  opacity: 0;
+  pointer-events: none;
+  transition: transform 0.22s ease, opacity 0.22s ease;
+}
+.pdp-sticky-bottom.visible {
+  transform: translateY(0);
+  opacity: 1;
+  pointer-events: auto;
+}
+.pdp-sticky-info {
+  min-width: 0; flex: 1; font-size: 13px; line-height: 1.3;
+}
+.pdp-sticky-title {
+  font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.pdp-sticky-sub { color: var(--text-muted); font-size: 12px; }
+.pdp-sticky-bottom .btn { flex-shrink: 0; padding: 10px 16px; }
+
+/* Content & Form Pages */
+.prose-page { max-width: 760px; padding: 24px 0 48px; }
+@media (min-width: 768px) { .prose-page { padding: 40px 0 64px; } }
+.prose-page h1 { margin-bottom: 16px; }
+.prose-page p, .prose-page li { color: var(--text-muted); }
+.form-stack { display: grid; gap: 14px; max-width: 520px; margin-top: 20px; }
+.field-group { display: grid; gap: 6px; }
+.field-label { font-size: 13px; font-weight: 600; color: var(--text); }
+.field-input {
+  width: 100%; min-width: 0; min-height: 44px;
+  background: var(--surface); border: 1px solid var(--border);
+  padding: 10px 14px; color: var(--text); font-size: 16px;
+}
+.field-input:focus { outline: 2px solid var(--white); outline-offset: -1px; }
+.field-input[aria-invalid="true"] { border-color: var(--accent-red); }
+.field-error { font-size: 12px; color: var(--accent-pink); }
+
+.policy-nav {
+  display: flex; flex-wrap: wrap; gap: 8px;
+  margin-top: 32px; padding-top: 20px; border-top: 1px solid var(--border);
+}
+.policy-nav a {
+  min-height: 44px; display: inline-flex; align-items: center;
+  padding: 6px 12px; border: 1px solid var(--border); background: var(--surface);
+  font-size: 13px; color: var(--text-muted);
+}
+.policy-nav a:hover, .policy-nav a.active { color: var(--white); border-color: var(--white); }
+
+/* Dedicated Cart Page */
+.cart-page-grid {
+  display: grid; gap: 24px; grid-template-columns: 1fr; margin-top: 20px;
+}
+@media (min-width: 1024px) {
+  .cart-page-grid { grid-template-columns: 1.35fr 0.65fr; align-items: start; }
+}
+.cart-summary-box {
+  padding: 20px; border: 1px solid var(--border); background: var(--surface);
+}
+@media (min-width: 1024px) {
+  .cart-summary-box { position: sticky; top: calc(var(--header-h) + 20px); }
+}
+
+/* Drawers, Sheets & Modals */
+.overlay-backdrop {
+  position: fixed; inset: 0; background: rgba(0, 0, 0, 0.76); z-index: 60;
+  display: none; align-items: stretch; justify-content: flex-end;
+}
+.overlay-backdrop.open { display: flex; }
+.overlay-backdrop.from-left { justify-content: flex-start; }
+.overlay-backdrop.top-sheet {
+  align-items: flex-start; justify-content: center;
+  padding: max(12px, var(--safe-top)) 12px 12px;
+}
+.overlay-backdrop.bottom-sheet {
+  align-items: flex-end; justify-content: center;
+}
+@media (min-width: 768px) {
+  .overlay-backdrop.bottom-sheet { align-items: center; padding: 20px; }
+}
+.overlay-backdrop.full-mobile {
+  align-items: stretch; justify-content: center; padding: 0;
+}
+@media (min-width: 768px) {
+  .overlay-backdrop.full-mobile { align-items: center; padding: 20px; }
+}
+
+.drawer-panel {
+  width: 100%; max-width: min(440px, 94vw);
+  background: var(--surface); border-left: 1px solid var(--border);
+  display: flex; flex-direction: column;
+  height: 100vh; height: 100dvh; max-height: 100vh; max-height: 100dvh;
+}
+.overlay-backdrop.from-left .drawer-panel {
+  max-width: min(360px, 88vw);
+  border-left: none; border-right: 1px solid var(--border);
+}
+.sheet-panel {
+  width: 100%; max-width: 560px;
+  background: var(--surface); border-top: 1px solid var(--border-strong);
+  display: flex; flex-direction: column;
+  max-height: 88vh; max-height: 88dvh;
+}
+@media (min-width: 768px) {
+  .sheet-panel { border: 1px solid var(--border); max-height: 86dvh; }
+}
+.search-panel {
+  width: 100%; max-width: 640px;
+  background: var(--surface); border: 1px solid var(--border-strong);
+  display: flex; flex-direction: column;
+  max-height: calc(100vh - 24px); max-height: calc(100dvh - 24px);
+}
+.zoom-panel {
+  width: 100%; height: 100vh; height: 100dvh;
+  background: var(--bg);
+  display: flex; flex-direction: column;
+}
+@media (min-width: 768px) {
+  .zoom-panel {
+    max-width: 860px; height: auto; max-height: 90dvh;
+    background: var(--surface); border: 1px solid var(--border);
+  }
+}
+
+.drawer-head {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 10px 12px 10px 16px; border-bottom: 1px solid var(--border);
+  min-height: 56px; flex-shrink: 0;
+}
+.drawer-body {
+  flex: 1; overflow-y: auto; overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  padding: 16px;
+}
+.drawer-foot {
+  padding: 14px 16px calc(14px + var(--safe-bottom));
+  border-top: 1px solid var(--border); background: var(--surface-2);
+  flex-shrink: 0;
+}
+
+.mobile-nav-list { display: grid; gap: 2px; }
+.mobile-nav-list a {
+  display: flex; align-items: center; justify-content: space-between;
+  min-height: 48px; padding: 8px 12px; font-size: 16px; font-weight: 600;
+  border-left: 3px solid transparent;
+}
+.mobile-nav-list a:hover { background: var(--surface-2); }
+.mobile-nav-list a.active { border-left-color: var(--accent-red); background: var(--surface-2); color: var(--white); }
+
+.cart-line {
+  display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 12px;
+  padding: 14px 0; border-bottom: 1px solid var(--border);
+}
+.cart-line-controls {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+  gap: 8px; margin-top: 10px;
+}
+.remove-btn {
+  min-height: 44px; padding: 0 8px; margin: -10px -8px -10px 0;
+  color: var(--text-muted); font-size: 13px; text-decoration: underline;
+  display: inline-flex; align-items: center;
+}
+.remove-btn:hover { color: var(--white); }
+.bundle-upsell {
+  background: rgba(200, 16, 46, 0.14); border: 1px solid rgba(200, 16, 46, 0.4);
+  padding: 10px 12px; font-size: 13px; margin-bottom: 12px;
+}
+
+.zoom-stage {
+  flex: 1; min-height: 0; position: relative; overflow: auto;
+  display: flex; align-items: center; justify-content: center;
+  padding: 12px; background: var(--bg);
+}
+.zoom-stage img {
+  max-width: 100%; max-height: calc(100dvh - 140px); width: auto; height: auto;
+  object-fit: contain; transition: transform 0.2s ease; cursor: zoom-in;
+}
+.zoom-stage.zoomed img {
+  transform: scale(1.85); transform-origin: center center; cursor: zoom-out;
+}
+.zoom-nav-bar {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 10px 16px calc(10px + var(--safe-bottom));
+  border-top: 1px solid var(--border); background: var(--surface);
+}
+
+/* Search Results & Suggestions */
+.search-suggestions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.search-result-row {
+  display: grid; grid-template-columns: 48px minmax(0, 1fr) auto; align-items: center; gap: 12px;
+  padding: 10px 0; border-bottom: 1px solid var(--border); min-height: 64px;
+}
+.search-result-row:hover { background: var(--surface-2); }
+
+/* Toast Notification */
+.toast-banner {
+  position: fixed; left: 50%; bottom: calc(16px + var(--safe-bottom));
+  transform: translate(-50%, 24px); opacity: 0; pointer-events: none;
+  z-index: 80; background: var(--white); color: var(--bg);
+  font-size: 14px; font-weight: 700; padding: 10px 16px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.5);
+  transition: transform 0.2s ease, opacity 0.2s ease;
+  max-width: calc(100vw - 24px); text-align: center;
+}
+.toast-banner.show { transform: translate(-50%, 0); opacity: 1; }
+
+/* Footer */
+.site-footer {
+  border-top: 1px solid var(--border); background: var(--surface);
+  padding: 36px 0 calc(36px + var(--safe-bottom)); margin-top: 48px; font-size: 14px;
+}
+body.has-pdp-sticky .site-footer {
+  padding-bottom: calc(104px + var(--safe-bottom));
+}
+.footer-grid { display: grid; gap: 28px; grid-template-columns: 1fr; }
+@media (min-width: 768px) { .footer-grid { grid-template-columns: 1.3fr 1fr; } }
+.footer-links {
+  display: flex; flex-wrap: wrap; gap: 4px 16px; color: var(--text-muted); margin-top: 10px;
+}
+.footer-links a {
+  min-height: 44px; display: inline-flex; align-items: center;
+}
+.footer-links a:hover { color: var(--white); }
+.newsletter-form {
+  display: flex; flex-direction: column; gap: 8px;
+}
+@media (min-width: 380px) {
+  .newsletter-form { flex-direction: row; }
+  .newsletter-form .field-input { flex: 1; }
+}
+.footer-legal {
+  margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--border);
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px;
+  color: var(--text-muted); font-size: 13px;
+}
+  </style>
+</head>
+<body>
+  <a href="#app" id="skip-link" class="skip-link">Skip to content</a>
+  <div id="route-announcer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
+  <div class="marquee-bar" id="marquee-bar" aria-label="Store announcements">
+    <div class="marquee-viewport">
+      <div class="marquee-track">
+        <div class="marquee-group">
+          <span>Free tracked shipping</span><span aria-hidden="true">·</span>
+          <span>Ships worldwide</span><span aria-hidden="true">·</span>
+          <span>30-day damage guarantee</span><span aria-hidden="true">·</span>
+          <span>Exhaust mist, lights and sound</span><span aria-hidden="true">·</span>
+        </div>
+        <div class="marquee-group" aria-hidden="true">
+          <span>Free tracked shipping</span><span>·</span>
+          <span>Ships worldwide</span><span>·</span>
+          <span>30-day damage guarantee</span><span>·</span>
+          <span>Exhaust mist, lights and sound</span><span>·</span>
+        </div>
+      </div>
+    </div>
+    <button id="marquee-toggle" class="marquee-toggle" type="button" aria-pressed="false" aria-label="Pause announcements" onclick="window._toggleMarquee()">❚❚</button>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="header-left">
+        <button id="mobile-menu-btn" class="icon-btn mobile-menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu-overlay" onclick="openOverlay('menu-overlay')">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+        </button>
+        <a href="#/" class="brand-wordmark brand-name-slot">Revora</a>
+      </div>
+
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#/" data-nav-path="/">Home</a>
+        <a href="#/collections/all-models" data-nav-path="/collections/all-models">Models</a>
+        <a href="#/collections/all" data-nav-path="/collections/all">Shop all</a>
+        <a href="#/pages/faq" data-nav-path="/pages/faq">FAQ</a>
+        <a href="#/pages/about" data-nav-path="/pages/about">About</a>
+        <a href="#/pages/contact" data-nav-path="/pages/contact">Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="icon-btn header-desktop-only" type="button" onclick="openOverlay('region-overlay')" aria-label="Currency: CAD">
+          <span id="currency-btn-flag" class="currency-flag" aria-hidden="true"></span>
+          <span class="currency-chevron" aria-hidden="true"></span>
+        </button>
+        <button class="icon-btn" type="button" onclick="openOverlay('search-overlay')" aria-label="Search">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        </button>
+        <a class="icon-btn header-desktop-only" href="#/account/login" aria-label="Account">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        </a>
+        <button class="icon-btn header-cart-btn" type="button" onclick="openOverlay('cart-overlay')" aria-label="Shopping cart, 0 items">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+          <span class="cart-btn-label">Cart</span>
+          <span id="cart-count-badge" class="cart-badge" aria-hidden="true">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="app" tabindex="-1"></main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="#/" class="brand-wordmark brand-name-slot" style="font-size:20px;">Revora</a>
+          <p style="color:var(--text-muted); margin:6px 0 0;">Detailed 1:24 die-cast models with exhaust mist, LEDs and engine sound.</p>
+          <div class="footer-links">
+            <a href="#/collections/all-models">All models</a>
+            <a href="#/pages/faq">FAQ</a>
+            <a href="#/pages/shipping">Shipping</a>
+            <a href="#/pages/about">About</a>
+            <a href="#/pages/contact">Contact</a>
+            <a href="#/cart">Cart</a>
+          </div>
+        </div>
+        <div>
+          <strong style="display:block; margin-bottom:4px;">New models first.</strong>
+          <p style="color:var(--text-muted); font-size:13px; margin:0 0 12px;">New models, new colours and shipping updates.</p>
+          <form class="newsletter-form" id="newsletter-form" novalidate onsubmit="window._submitNewsletter(event)">
+            <label for="newsletter-email" class="sr-only">Newsletter email</label>
+            <input id="newsletter-email" name="email" class="field-input" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com" required />
+            <button class="btn btn-primary" type="submit">Join</button>
+          </form>
+          <div id="newsletter-status" role="status" aria-live="polite"></div>
+        </div>
+      </div>
+      <div class="footer-legal">
+        <span>© 2026 <span id="legal-name-slot">Haze</span></span>
+        <div class="footer-links" style="margin-top:0;">
+          <a href="#/policies/privacy-policy">Privacy policy</a>
+          <a href="#/policies/refund-policy">Refund policy</a>
+          <a href="#/policies/shipping-policy">Shipping policy</a>
+          <a href="#/policies/terms-of-service">Terms of service</a>
+          <a href="#/pages/data-sharing-opt-out">Your Privacy Choices</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Mobile Menu Drawer (Left-Anchored) -->
+  <div id="menu-overlay" class="overlay-backdrop from-left" onclick="if(event.target===this) closeAllOverlays()">
+    <div class="drawer-panel" role="dialog" aria-modal="true" aria-labelledby="menu-drawer-title">
+      <div class="drawer-head">
+        <strong id="menu-drawer-title" class="brand-wordmark brand-name-slot" style="font-size:18px; min-height:auto;">Revora</strong>
+        <button class="icon-btn" type="button" aria-label="Close menu" onclick="closeAllOverlays()">✕</button>
+      </div>
+      <div class="drawer-body">
+        <nav class="mobile-nav-list" aria-label="Mobile navigation">
+          <a href="#/" data-nav-path="/" onclick="closeAllOverlays()">Home</a>
+          <a href="#/collections/all-models" data-nav-path="/collections/all-models" onclick="closeAllOverlays()">All models</a>
+          <a href="#/collections/all" data-nav-path="/collections/all" onclick="closeAllOverlays()">Shop all</a>
+          <a href="#/pages/faq" data-nav-path="/pages/faq" onclick="closeAllOverlays()">FAQ</a>
+          <a href="#/pages/shipping" data-nav-path="/pages/shipping" onclick="closeAllOverlays()">Shipping &amp; Delivery</a>
+          <a href="#/pages/about" data-nav-path="/pages/about" onclick="closeAllOverlays()">About</a>
+          <a href="#/pages/contact" data-nav-path="/pages/contact" onclick="closeAllOverlays()">Contact</a>
+          <a href="#/cart" data-nav-path="/cart" onclick="closeAllOverlays()">Your Cart</a>
+        </nav>
+      </div>
+      <div class="drawer-foot" style="display:grid; gap:10px;">
+        <button class="btn btn-ghost" type="button" style="width:100%; justify-content:space-between;" onclick="openOverlay('region-overlay')">
+          <span style="display:inline-flex; align-items:center; gap:8px;">
+            <span id="mobile-currency-flag" class="currency-flag" aria-hidden="true"></span>
+            <span id="mobile-currency-label">Canada (CAD)</span>
+          </span>
+          <span aria-hidden="true">Change ›</span>
+        </button>
+        <a href="#/account/login" class="btn btn-primary" style="width:100%;" onclick="closeAllOverlays()">Account / Sign in</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cart Drawer -->
+  <div id="cart-overlay" class="overlay-backdrop" onclick="if(event.target===this) closeAllOverlays()">
+    <div class="drawer-panel" role="dialog" aria-modal="true" aria-labelledby="cart-drawer-title">
+      <div class="drawer-head">
+        <strong id="cart-drawer-title">Cart</strong>
+        <button class="icon-btn" type="button" aria-label="Close cart" onclick="closeAllOverlays()">✕</button>
+      </div>
+      <div id="cart-drawer-body" class="drawer-body"></div>
+      <div id="cart-drawer-foot" class="drawer-foot"></div>
+    </div>
+  </div>
+
+  <!-- Search Overlay (Top-Anchored for Mobile Virtual Keyboards) -->
+  <div id="search-overlay" class="overlay-backdrop top-sheet" onclick="if(event.target===this) closeAllOverlays()">
+    <div class="search-panel" role="dialog" aria-modal="true" aria-labelledby="search-dialog-title">
+      <div class="drawer-head">
+        <strong id="search-dialog-title">Search models</strong>
+        <button class="icon-btn" type="button" aria-label="Close search" onclick="closeAllOverlays()">✕</button>
+      </div>
+      <div class="drawer-body">
+        <form id="search-overlay-form" style="display:flex; gap:8px;" onsubmit="window._submitOverlaySearch(event)">
+          <label for="search-overlay-input" class="sr-only">Search models or finishes</label>
+          <input id="search-overlay-input" class="field-input" type="search" enterkeyhint="search" autocomplete="off" placeholder="Search models, colours, specs..." oninput="window._runSearch(this.value)" />
+          <button class="btn btn-primary" type="submit">Go</button>
+        </form>
+        <div id="search-results" style="margin-top:12px;"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Collection Filter Bottom Sheet -->
+  <div id="filter-overlay" class="overlay-backdrop bottom-sheet" onclick="if(event.target===this) closeAllOverlays()">
+    <div class="sheet-panel" role="dialog" aria-modal="true" aria-labelledby="filter-sheet-title">
+      <div class="drawer-head">
+        <strong id="filter-sheet-title">Filter models</strong>
+        <button class="icon-btn" type="button" aria-label="Close filters" onclick="closeAllOverlays()">✕</button>
+      </div>
+      <div id="filter-sheet-body" class="drawer-body"></div>
+      <div id="filter-sheet-foot" class="drawer-foot"></div>
+    </div>
+  </div>
+
+  <!-- Choose Variant Bottom Sheet / Modal -->
+  <div id="choose-overlay" class="overlay-backdrop bottom-sheet" onclick="if(event.target===this) closeAllOverlays()">
+    <div class="sheet-panel" role="dialog" aria-modal="true" aria-labelledby="choose-sheet-title">
+      <div class="drawer-head">
+        <strong id="choose-sheet-title">Select finish</strong>
+        <button class="icon-btn" type="button" aria-label="Close finish selector" onclick="closeAllOverlays()">✕</button>
+      </div>
+      <div id="choose-modal-body" class="drawer-body"></div>
+    </div>
+  </div>
+
+  <!-- Zoom Lightbox (Full-Bleed on Mobile) -->
+  <div id="zoom-overlay" class="overlay-backdrop full-mobile" onclick="if(event.target===this) closeAllOverlays()">
+    <div class="zoom-panel" role="dialog" aria-modal="true" aria-labelledby="zoom-title">
+      <div class="drawer-head">
+        <strong id="zoom-title" style="white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Zoom</strong>
+        <button class="icon-btn" type="button" aria-label="Close zoom" onclick="closeAllOverlays()">✕</button>
+      </div>
+      <div id="zoom-body" class="zoom-stage" onclick="this.classList.toggle('zoomed')"></div>
+      <div id="zoom-nav" class="zoom-nav-bar"></div>
+    </div>
+  </div>
+
+  <!-- Region / Currency Bottom Sheet / Modal -->
+  <div id="region-overlay" class="overlay-backdrop bottom-sheet" onclick="if(event.target===this) closeAllOverlays()">
+    <div class="sheet-panel" role="dialog" aria-modal="true" aria-labelledby="region-sheet-title" style="max-width:440px;">
+      <div class="drawer-head">
+        <strong id="region-sheet-title">Region &amp; Currency</strong>
+        <button class="icon-btn" type="button" aria-label="Close region selector" onclick="closeAllOverlays()">✕</button>
+      </div>
+      <div id="currency-list" class="drawer-body" style="display:grid; gap:8px;"></div>
+    </div>
+  </div>
+
+  <div id="toast-banner" class="toast-banner" role="status" aria-live="polite"></div>
+
+  <script>
+window.REV_CONFIG = {
+  brandName: 'Revora',
+  legalName: 'Haze',
+  supportEmail: 'support@revora.com',
+  baseCurrency: 'CAD',
+  unitSaleCad: 114.99,
+  unitRegCad: 174.99,
+  bundleDiscountRate: 0.15,
+  twoCarDisplayTotalCad: 195.50,
+  twoCarDisplayEachCad: 97.75
+};
+
+window.REV_CURRENCIES = [
+  { country: 'Canada', countryCode: 'CA', code: 'CAD', symbol: 'CA$', rate: 1.0 },
+  { country: 'United States', countryCode: 'US', code: 'USD', symbol: 'US$', rate: 0.713 },
+  { country: 'United Kingdom', countryCode: 'GB', code: 'GBP', symbol: '£', rate: 0.56 },
+  { country: 'European Union', countryCode: 'EU', code: 'EUR', symbol: '€', rate: 0.67 },
+  { country: 'Australia', countryCode: 'AU', code: 'AUD', symbol: 'A$', rate: 1.10 },
+  { country: 'Japan', countryCode: 'JP', code: 'JPY', symbol: '¥', rate: 109.0, zeroDecimal: true }
+];
+
+window.REV_PRODUCTS = [
+  {
+    handle: 'muscle-coupe',
+    title: 'Revora Muscle Coupe',
+    featuredOrder: 1,
+    eta: 'Dec 21 – Jan 5',
+    summary: '1:24 die-cast alloy muscle coupe with 3 ml cool water exhaust mist, LED lights, and engine sound.',
+    specs: '1:24 scale · ~20.5 × 9.2 × 6 cm · 480 g · Opening doors, hood & trunk, folding mirrors, steerable front axle, pull-back drive.',
+    variants: [
+      { id: 'RH-MSC-BLK', image: 'https://cdn.shopify.com/s/files/1/0856/2055/5941/files/rh2-muscle-black.jpg?v=1791968113', finish: 'Black', available: true, colorHex: '#1b1c20' },
+      { id: 'RH-MSC-GRN', image: 'https://cdn.shopify.com/s/files/1/0856/2055/5941/files/rh2-muscle-green.jpg?v=1791968140', finish: 'Green', available: true, colorHex: '#1e5c3a' },
+      { id: 'RH-MSC-PUR', image: 'https://cdn.shopify.com/s/files/1/0856/2055/5941/files/rh2-muscle-purple.jpg?v=1791968231', finish: 'Purple', available: true, colorHex: '#592b82' }
+    ]
+  },
+  {
+    handle: 'autobahn-sedan',
+    title: 'Revora Autobahn Sedan',
+    featuredOrder: 2,
+    eta: 'Dec 18 – Jan 4',
+    summary: '1:24 die-cast performance sedan with front-wheel trigger for LEDs, engine note, and exhaust mist.',
+    specs: '1:24 scale · ~20 × 8.5 × 6 cm · Opening doors, hood & trunk, black roof/hood stripes, steerable axle, pull-back drive.',
+    variants: [
+      { id: 'RH-AUT-BLK', image: 'https://cdn.shopify.com/s/files/1/0856/2055/5941/files/rh-autobahn-black.jpg?v=1796500209', finish: 'Black', available: true, colorHex: '#1b1c20' },
+      { id: 'RH-AUT-GRN', image: 'https://cdn.shopify.com/s/files/1/0856/2055/5941/files/rh-autobahn-green.jpg?v=1796500209', finish: 'Green', available: true, colorHex: '#25603e' },
+      { id: 'RH-AUT-YEL', image: 'https://cdn.shopify.com/s/files/1/0856/2055/5941/files/rh-autobahn-yellow.jpg?v=1796500209', finish: 'Yellow', available: true, colorHex: '#d4a017' },
+      { id: 'RH-AUT-WHT', image: 'https://cdn.shopify.com/s/files/1/0856/2055/5941/files/rh-autobahn-white.jpg?v=1796500209', finish: 'White', available: true, colorHex: '#e4e6eb' }
+    ]
+  },
+  {
+    handle: 'jdm-widebody',
+    title: 'Revora JDM Widebody',
+    featuredOrder: 3,
+    eta: 'Dec 18 – Jan 4',
+    summary: '1:24 die-cast widebody with race livery, steering-wheel trigger, and 3-mode switch.',
+    specs: '1:24 scale · ~20.7 × 8.6 × 5.5 cm · Opening doors, hood & rear lid, 4-wheel suspension, rechargeable lithium battery.',
+    variants: [
+      { id: 'RH-JDM-RBK', image: 'https://cdn.shopify.com/s/files/1/0856/2055/5941/files/rh2-model-jdm-redblack.jpg?v=1792109068', finish: 'Red / Black', available: true, colorHex: '#b81d2a' },
+      { id: 'RH-JDM-BYL', image: 'https://cdn.shopify.com/s/files/1/0856/2055/5941/files/rh2-model-jdm-blueyellow.jpg?v=1792109068', finish: 'Blue / Yellow', available: true, colorHex: '#1d4ed8' }
+    ]
+  },
+  {
+    handle: 'v12-supercar',
+    title: 'Revora V12 Supercar',
+    featuredOrder: 4,
+    eta: 'Dec 22 – Jan 6',
+    summary: '1:24 gloss-finish die-cast supercar with LED lights, engine note, and rear exhaust mist.',
+    specs: '1:24 scale · ~22 × 8 × 6 cm · Opening doors, pull-back drive, ultrasonic cool water mist.',
+    variants: [
+      { id: 'RH-V12S-GRN', image: 'https://cdn.shopify.com/s/files/1/0856/2055/5941/files/rh2-v12s-green2.jpg?v=1792368170', finish: 'Lime Green', available: true, colorHex: '#65a30d' },
+      { id: 'RH-V12S-ORG', image: 'https://cdn.shopify.com/s/files/1/0856/2055/5941/files/rh2-v12s-orange.jpg?v=1792367961', finish: 'Orange', available: true, colorHex: '#ea580c' },
+      { id: 'RH-V12S-BLK', image: 'https://cdn.shopify.com/s/files/1/0856/2055/5941/files/rh2-v12s-black2.jpg?v=1792368189', finish: 'Black', available: false, colorHex: '#1b1c20' }
+    ]
+  },
+  {
+    handle: 'mist-supercar',
+    title: 'Revora V12 Chrome',
+    featuredOrder: 5,
+    eta: 'Dec 18 – Jan 4',
+    isV12Chrome: true,
+    summary: 'Chrome-plated 1:24 alloy flagship. Press the front wheel for lights, sound, and 3 ml exhaust mist. Doors, hood, and engine cover open.',
+    specs: '1:24 scale · ~21 × 9.6 × 5 cm · Butterfly doors, front hood & rear engine cover, steerable front axle, pull-back drive.',
+    variants: [
+      { id: 'RH-V12-SLV', image: 'https://cdn.shopify.com/s/files/1/0856/2055/5941/files/713d9832220f1080de63da1dd43c2c85f430bd8aec181f566fc622a249f4cb39.jpg?v=1791927250', finish: 'Silver Chrome', available: false, colorHex: '#b4b8c2' },
+      { id: 'RH-V12-GLD', image: 'https://cdn.shopify.com/s/files/1/0856/2055/5941/files/bbc3cf64af8c587b4e7f85043c85af5335ec01e875ada64da614b06b7517a965.jpg?v=1791927250', finish: 'Gold Chrome', available: false, colorHex: '#c9a227' },
+      { id: 'RH-V12-PUR', image: 'https://cdn.shopify.com/s/files/1/0856/2055/5941/files/e52b35355bb29de40baf35a407da8970b53ddfe5c2d1eb2cd792e329f2ce9d01.jpg?v=1791927249', finish: 'Purple Chameleon', available: true, colorHex: '#6d28d9' }
+    ]
+  },
+  {
+    handle: 'v16-hyper-gt',
+    title: 'Revora V16 Hyper GT',
+    featuredOrder: 6,
+    eta: 'Dec 18 – Jan 4',
+    summary: '1:24 die-cast Hyper GT with front-wheel trigger, 3 ml mist tank, and opening engine cover.',
+    specs: '1:24 scale · ~21.5 × 9.5 × 6.5 cm · Opening doors, hood & engine cover, steerable front axle, pull-back drive.',
+    variants: [
+      { id: 'RH-HGT-GRY', image: 'https://cdn.shopify.com/s/files/1/0856/2055/5941/files/rh2-v16-gray.jpg?v=1791967892', finish: 'Gray', available: true, colorHex: '#52525b' },
+      { id: 'RH-HGT-BLK', image: 'https://cdn.shopify.com/s/files/1/0856/2055/5941/files/rh2-v16-black.jpg?v=1791967893', finish: 'Black', available: true, colorHex: '#1b1c20' },
+      { id: 'RH-HGT-BLU', image: 'https://cdn.shopify.com/s/files/1/0856/2055/5941/files/rh2-v16-blue.jpg?v=1791967892', finish: 'Blue', available: true, colorHex: '#2563eb' },
+      { id: 'RH-HGT-RED', image: 'https://cdn.shopify.com/s/files/1/0856/2055/5941/files/rh2-v16-red.jpg?v=1792368065', finish: 'Red', available: true, colorHex: '#dc2626' }
+    ]
+  },
+  {
+    handle: 'track-hypercar',
+    title: 'Revora Track Hypercar',
+    featuredOrder: 7,
+    eta: 'Dec 18 – Jan 4',
+    summary: '1:24 die-cast track hypercar with butterfly doors, front-wheel trigger, and 3 ml exhaust mist.',
+    specs: '1:24 scale · ~20 × 9.5 × 5.5 cm · Butterfly doors, hood & engine cover, steerable front axle, pull-back drive.',
+    variants: [
+      { id: 'RH-TRK-PUR', image: 'https://cdn.shopify.com/s/files/1/0856/2055/5941/files/rh2-track-purple.jpg?v=1791967896', finish: 'Purple Chameleon', available: true, colorHex: '#7c3aed' },
+      { id: 'RH-TRK-WHT', image: 'https://cdn.shopify.com/s/files/1/0856/2055/5941/files/rh2-track-white.jpg?v=1791977937', finish: 'White', available: false, colorHex: '#e4e6eb' },
+      { id: null, finish: 'Orange', available: true, missingMedia: true, colorHex: '#f97316' }
+    ]
+  },
+  {
+    handle: 'night-tank',
+    title: 'Revora Night Tank',
+    featuredOrder: 8,
+    eta: 'Dec 18 – Jan 4',
+    summary: '1:24 armored die-cast car with rear jet mist, blue glow, and cockpit control-panel lighting.',
+    specs: '1:24 scale · ~19.5 × 11.5 × 6.5 cm · Opening cockpit roof, lifting steering wheel, rear-wheel suspension.',
+    variants: [
+      { id: 'RH-NTK-BLK', image: 'https://cdn.shopify.com/s/files/1/0856/2055/5941/files/rh2-nighttank-front_6633b2f3-3e32-41c5-bd11-381785fc1223.jpg?v=1792460038', finish: 'Black', available: true, colorHex: '#18181b' }
+    ]
+  },
+  {
+    handle: '80s-wedge',
+    title: 'Revora 80s Wedge',
+    featuredOrder: 9,
+    eta: 'Dec 18 – Jan 4',
+    summary: '1:24 retro wedge with pop-up headlights, scissor doors, rear wing, and 3 ml exhaust mist.',
+    specs: '1:24 scale · ~19 × 9.5 × 4.8 cm · 370 g · Pop-up headlights, scissor doors, opening hood/engine cover.',
+    variants: [
+      { id: 'RH-WDG-WHT', image: 'https://cdn.shopify.com/s/files/1/0856/2055/5941/files/rh2-wedge-white.jpg?v=1791968336', finish: 'White', available: true, colorHex: '#e4e6eb' },
+      { id: 'RH-WDG-YEL', image: 'https://cdn.shopify.com/s/files/1/0856/2055/5941/files/rh2-wedge-yellow.jpg?v=1791968454', finish: 'Yellow', available: true, colorHex: '#eab308' },
+      { id: 'RH-WDG-RED', image: 'https://cdn.shopify.com/s/files/1/0856/2055/5941/files/rh2-wedge-red.jpg?v=1791968781', finish: 'Red', available: true, colorHex: '#dc2626' }
+    ]
+  },
+  {
+    handle: 'street-legend',
+    title: 'Revora Street Legend',
+    featuredOrder: 10,
+    eta: 'Dec 21 – Jan 5',
+    summary: '1:24 die-cast street icon with steering-wheel trigger, underbody switch, and exhaust mist.',
+    specs: '1:24 scale · ~21.1 × 7.9 × 6.2 cm · Opening doors, hood & boot, steerable front wheels, pull-back drive.',
+    variants: [
+      { id: 'RH-STL-SBL', image: 'https://cdn.shopify.com/s/files/1/0856/2055/5941/files/street-legend-silver-blue.jpg?v=1795930696', finish: 'Silver / Blue', available: true, colorHex: '#3b82f6' },
+      { id: 'RH-STL-MPU', image: 'https://cdn.shopify.com/s/files/1/0856/2055/5941/files/street-legend-midnight-purple.jpg?v=1795930696', finish: 'Midnight Purple', available: true, colorHex: '#4c1d95' }
+    ]
+  },
+  {
+    handle: 'drift-coupe',
+    title: 'Revora Drift Coupe',
+    featuredOrder: 11,
+    eta: 'Dec 18 – Jan 4',
+    summary: '1:24 two-tone drift coupe with carbon-look hood, detailed engine bay, and exhaust mist.',
+    specs: '1:24 scale · ~20.5 cm long · Opening doors, hood & rear hatch, pull-back drive.',
+    variants: [
+      { id: 'RH-DRC-WBK', image: 'https://cdn.shopify.com/s/files/1/0856/2055/5941/files/drift-coupe-3-white-black_9f6f57eb-cfee-4c83-9698-ae5980138226.webp?v=1795929554', finish: 'White / Black', available: true, colorHex: '#d4d4d8' },
+      { id: 'RH-DRC-BRD', image: 'https://cdn.shopify.com/s/files/1/0856/2055/5941/files/drift-coupe-4-black-red_41516137-d007-47c1-b60d-7891e16a5d7b.webp?v=1795929554', finish: 'Black / Red', available: true, colorHex: '#991b1b' }
+    ]
+  }
+];
+
+window.REV_ACCORDIONS = [
+  { title: "What's in the box", body: '1:24 die-cast model car, water filler bottle, and quick guide.' },
+  { title: 'Specs', body: 'Die-cast metal body, LED headlights/tail lights, engine sound, ultrasonic cool water mist, steerable front wheels, pull-back drive.' },
+  { title: 'How the mist works', body: 'Ultrasonic atomizer converts tap water into cool water vapour (no heat, no smoke). 3 ml tank runs 30–45 minutes per fill.' },
+  { title: 'Water and care', body: 'Use clean tap water only. Empty tank if storing long-term and keep battery/electronics compartment dry.' },
+  { title: 'Shipping & delivery', body: 'Free tracked shipping worldwide. 3–7 business days processing; 7–14 business days US/CA; 10–20 business days international.' },
+  { title: 'Returns & guarantee', body: '30-day damage guarantee: send photo proof for a free replacement or full refund—no return required.' },
+  { title: 'Safety', body: 'Display model, not suitable for children under 8. Contains small parts and batteries.' }
+];
+
+window.REV_FAQS = [
+  { q: 'Is the exhaust mist real smoke?', a: 'No. It is cool ultrasonic water vapour using plain tap water—safe for desks and shelves.' },
+  { q: 'How does the 2-car 15% discount work?', a: 'Add any 2 or more models or finishes to your cart and 15% off applies automatically in your cart.' },
+  { q: 'How long does shipping take?', a: 'Processing takes 3–7 business days. Delivery is 7–14 business days in US/CA and 10–20 business days internationally.' },
+  { q: 'What if my model arrives damaged?', a: 'You are covered by our 30-day damage guarantee. Email support@revora.com with a photo for a replacement or full refund.' },
+  { q: 'Are batteries included?', a: 'Models use replaceable batteries (or rechargeable lithium on JDM Widebody). Check each model’s Specs.' },
+  { q: 'Can I mix different models for the bundle?', a: 'Yes! Any combination of 2+ models or colours qualifies for 15% off.' }
+];
+
+window.REV_REVIEWS = [
+  { author: 'Dani', date: 'Sep 26, 2026', text: 'Looks unreal on my desk setup. The mist + LEDs at night are clean.' },
+  { author: 'Crystal Dow', date: 'Jun 8, 2026', text: 'Bought two for my partner—heavy die-cast feel and the water mist works great.' },
+  { author: 'Kb', date: 'Jul 21, 2026', text: 'Fast tracked shipping and solid packaging. Worth grabbing the 2-car bundle.' }
+];
+
+(function () {
+  const C = window.REV_CONFIG;
+  const PRODUCTS = window.REV_PRODUCTS;
+  const CURRENCIES = window.REV_CURRENCIES;
+  const STORAGE_CART = 'revora_cart_v1';
+  const STORAGE_CURRENCY = 'revora_currency_v1';
+  const STORAGE_PRIVACY = 'revora_privacy_optout_v1';
+
+  function esc(str) {
+    return String(str == null ? '' : str).replace(/[&<>"']/g, ch => ({
+      '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+    }[ch]));
+  }
+
+  function safeReadStorage(key, fallback) {
+    try {
+      const raw = localStorage.getItem(key);
+      return raw ? JSON.parse(raw) : fallback;
+    } catch (_) {
+      return fallback;
+    }
+  }
+
+  function safeWriteStorage(key, value) {
+    try {
+      localStorage.setItem(key, JSON.stringify(value));
+    } catch (_) { /* ignore quota / private mode */ }
+  }
+
+  function loadInitialCart() {
+    const saved = safeReadStorage(STORAGE_CART, []);
+    if (!Array.isArray(saved)) return [];
+    const valid = [];
+    saved.forEach(item => {
+      if (!item || typeof item.handle !== 'string' || typeof item.finish !== 'string') return;
+      const p = PRODUCTS.find(x => x.handle === item.handle);
+      if (!p) return;
+      const v = p.variants.find(vr => vr.finish === item.finish && vr.available);
+      if (!v) return;
+      const qty = Math.max(1, Math.min(99, parseInt(item.qty, 10) || 1));
+      valid.push({
+        handle: p.handle, title: p.title, finish: v.finish, sku: v.id || null,
+        qty, colorHex: v.colorHex, image: v.image, missingMedia: !!v.missingMedia
+      });
+    });
+    return valid;
+  }
+
+  function loadInitialCurrency() {
+    const savedCode = safeReadStorage(STORAGE_CURRENCY, null);
+    return CURRENCIES.find(c => c.code === savedCode) || CURRENCIES[0];
+  }
+
+  const state = {
+    currency: loadInitialCurrency(),
+    cart: loadInitialCart(),
+    filterAvail: 'all', // 'all' | 'in' | 'out'
+    filterMinPrice: null, // in active currency
+    filterMaxPrice: null, // in active currency
+    sortBy: null, // null -> use collection defaultSort
+    altGrid: false,
+    pdpState: {}, // { [handle]: { variantIdx, qty } }
+    privacyOptOut: !!safeReadStorage(STORAGE_PRIVACY, false),
+    demoUserEmail: null,
+    activeRoute: '/'
+  };
+
+  function persistCart() { safeWriteStorage(STORAGE_CART, state.cart); }
+  function persistCurrency() { safeWriteStorage(STORAGE_CURRENCY, state.currency.code); }
+
+  function convertCad(cadAmount) {
+    const raw = cadAmount * state.currency.rate;
+    return state.currency.zeroDecimal ? Math.round(raw) : Number(raw.toFixed(2));
+  }
+
+  function fmt(cadAmount) {
+    const val = cadAmount * state.currency.rate;
+    const formatted = state.currency.zeroDecimal
+      ? Math.round(val).toLocaleString('en-US')
+      : val.toFixed(2);
+    return `${state.currency.symbol}${formatted}`;
+  }
+
+  function getFirstAvailableVariant(p) {
+    return p.variants.find(v => v.available) || p.variants[0];
+  }
+
+  function getProductUnitPriceCad(p) {
+    return typeof p.priceCad === 'number' ? p.priceCad : C.unitSaleCad;
+  }
+
+  function calcQtyPricingCad(qty) {
+    const n = Math.max(0, qty);
+    if (n === 0) return { hasBundle: false, unitEffective: C.unitSaleCad, saleTotal: 0, regTotal: 0, savings: 0, savePct: 0 };
+    const hasBundle = n >= 2;
+    const regTotal = Number((n * C.unitRegCad).toFixed(2));
+    let unitEffective;
+    let saleTotal;
+    if (n === 2) {
+      unitEffective = C.twoCarDisplayEachCad;
+      saleTotal = C.twoCarDisplayTotalCad;
+    } else if (hasBundle) {
+      unitEffective = Number((C.unitSaleCad * (1 - C.bundleDiscountRate)).toFixed(2));
+      saleTotal = Number((unitEffective * n).toFixed(2));
+    } else {
+      unitEffective = C.unitSaleCad;
+      saleTotal = Number((C.unitSaleCad * n).toFixed(2));
+    }
+    const savings = Number((regTotal - saleTotal).toFixed(2));
+    const savePct = regTotal > 0 ? Math.round((savings / regTotal) * 100) : 0;
+    return { hasBundle, unitEffective, saleTotal, regTotal, savings, savePct };
+  }
+
+  function calcCartTotals() {
+    const totalQty = state.cart.reduce((s, i) => s + i.qty, 0);
+    return { totalQty, ...calcQtyPricingCad(totalQty) };
+  }
+
+  function shopifySrc(url, width) {
+    if (!url || !url.includes('cdn.shopify.com')) return url;
+    const sep = url.includes('?') ? '&' : '?';
+    return `${url}${sep}width=${width}`;
+  }
+
+  function visualHtml(title, finish, colorHex, missingMedia, image, opts) {
+    const o = opts || {};
+    const safeAlt = esc(`${title} — ${finish}`);
+    if (image && !missingMedia) {
+      const sizes = o.sizes || '(max-width: 767px) 46vw, (max-width: 1023px) 30vw, 22vw';
+      const widths = o.thumb ? [160, 320] : [360, 600, 900, 1200];
+      const srcset = widths.map(w => `${shopifySrc(image, w)} ${w}w`).join(', ');
+      const fallbackSrc = shopifySrc(image, o.thumb ? 200 : (o.eager ? 900 : 600));
+      const loadingAttr = o.eager ? 'loading="eager" fetchpriority="high"' : 'loading="lazy"';
+      const fit = o.contain ? 'contain' : 'cover';
+      return `<img src="${esc(fallbackSrc)}" srcset="${esc(srcset)}" sizes="${esc(sizes)}" alt="${safeAlt}" width="600" height="600" decoding="async" ${loadingAttr} style="width:100%; height:100%; object-fit:${fit};" onerror="window._imgFallback(this)" />`;
+    }
+    return `
+      <div class="car-placeholder" style="border-bottom: 3px solid ${esc(colorHex || '#444')}">
+        <svg width="64" height="32" viewBox="0 0 72 36" fill="none" aria-hidden="true">
+          <path d="M8 24L15 13H47L59 20L66 22V27H8V24Z" stroke="${esc(colorHex || '#ededf1')}" stroke-width="2" fill="rgba(255,255,255,0.04)"/>
+          <circle cx="20" cy="27" r="5" fill="#000" stroke="#ededf1" stroke-width="2"/>
+          <circle cx="53" cy="27" r="5" fill="#000" stroke="#ededf1" stroke-width="2"/>
+        </svg>
+        <span>${missingMedia ? 'Image coming soon' : `${esc(finish)} · 1:24`}</span>
+      </div>`;
+  }
+
+  window._imgFallback = (img) => {
+    const div = document.createElement('div');
+    div.className = 'car-placeholder';
+    div.innerHTML = '<span>Image unavailable</span>';
+    img.replaceWith(div);
+  };
+
+  let toastTimer = null;
+  function showToast(msg) {
+    const el = document.getElementById('toast-banner');
+    if (!el) return;
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove('show'), 2400);
+  }
+
+  // Marquee pause toggle
+  window._toggleMarquee = () => {
+    const bar = document.getElementById('marquee-bar');
+    const btn = document.getElementById('marquee-toggle');
+    const paused = bar.classList.toggle('paused');
+    btn.setAttribute('aria-pressed', String(paused));
+    btn.setAttribute('aria-label', paused ? 'Play announcements' : 'Pause announcements');
+    btn.textContent = paused ? '▶' : '❚❚';
+  };
+
+  // Cart Operations
+  let cartOpenTimer = null;
+  function addToCart(handle, variantIdx, qty) {
+    const p = PRODUCTS.find(x => x.handle === handle);
+    if (!p) return;
+    const v = p.variants[variantIdx] || getFirstAvailableVariant(p);
+    if (!v || !v.available) return;
+    const addQty = Math.max(1, parseInt(qty, 10) || 1);
+    const existing = state.cart.find(i => i.handle === handle && i.finish === v.finish);
+    if (existing) existing.qty += addQty;
+    else {
+      state.cart.push({
+        handle: p.handle, title: p.title, finish: v.finish, sku: v.id || null,
+        qty: addQty, colorHex: v.colorHex, image: v.image, missingMedia: !!v.missingMedia
+      });
+    }
+    persistCart();
+    updateCartBadge();
+    renderCartDrawer();
+    if (state.activeRoute === '/cart') renderRoute();
+    showToast(`Added ${p.title} (${v.finish})`);
+    clearTimeout(cartOpenTimer);
+    cartOpenTimer = setTimeout(() => openOverlay('cart-overlay'), 180);
+  }
+
+  function updateCartBadge() {
+    const { totalQty } = calcCartTotals();
+    const badge = document.getElementById('cart-count-badge');
+    const btn = document.querySelector('.header-cart-btn');
+    if (badge) badge.textContent = totalQty;
+    if (btn) btn.setAttribute('aria-label', `Shopping cart, ${totalQty} ${totalQty === 1 ? 'item' : 'items'}`);
+  }
+
+  function renderCartDrawer() {
+    const body = document.getElementById('cart-drawer-body');
+    const foot = document.getElementById('cart-drawer-foot');
+    const { totalQty, hasBundle, regTotal, saleTotal, unitEffective, savings, savePct } = calcCartTotals();
+
+    if (totalQty === 0) {
+      body.innerHTML = `
+        <div style="text-align:center; padding: 48px 12px;">
+          <p style="font-size:18px; font-weight:700; margin:0 0 8px;">Your cart is empty</p>
+          <p style="color:var(--text-muted); font-size:14px; margin:0 0 20px;">Add any 2+ models to unlock 15% off automatically.</p>
+          <a href="#/collections/all-models" class="btn btn-primary" onclick="closeAllOverlays()">Shop all models</a>
+        </div>`;
+      foot.innerHTML = '';
+      return;
+    }
+
+    const upsell = totalQty === 1
+      ? `<div class="bundle-upsell"><strong>Almost there:</strong> Add 1 more model to unlock <strong>15% off</strong> (${fmt(C.twoCarDisplayEachCad)} each).</div>`
+      : `<div class="bundle-upsell" style="border-color:rgba(74,222,128,0.4); background:rgba(74,222,128,0.1); color:var(--text);"><strong style="color:var(--success);">15% bundle unlocked!</strong> Saving ${fmt(savings)} total.</div>`;
+
+    body.innerHTML = upsell + state.cart.map((item, idx) => `
+      <div class="cart-line">
+        <div style="width:64px; height:64px; border:1px solid var(--border); overflow:hidden;">
+          ${visualHtml(item.title, item.finish, item.colorHex, item.missingMedia, item.image, { thumb: true, sizes: '64px' })}
+        </div>
+        <div style="min-width:0;">
+          <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
+            <a href="#/products/${esc(item.handle)}" onclick="closeAllOverlays()" style="font-weight:600; font-size:14px; line-height:1.3;">${esc(item.title)}</a>
+            <button class="remove-btn" type="button" onclick="window._removeCart(${idx})" aria-label="Remove ${esc(item.title)} ${esc(item.finish)}">Remove</button>
+          </div>
+          <div style="font-size:12px; color:var(--text-muted); margin-top:2px;">Finish: ${esc(item.finish)}${item.sku ? ` · ${esc(item.sku)}` : ''}</div>
+          ${hasBundle ? `<span class="sale-pill" style="margin-top:6px;">Buy 2+, save 15%</span>` : ''}
+          <div class="cart-line-controls">
+            <div class="qty-stepper">
+              <button type="button" aria-label="Decrease quantity of ${esc(item.title)}" onclick="window._stepCart(${idx}, -1)">−</button>
+              <span aria-live="polite">${item.qty}</span>
+              <button type="button" aria-label="Increase quantity of ${esc(item.title)}" onclick="window._stepCart(${idx}, 1)">+</button>
+            </div>
+            <div style="text-align:right; font-size:14px;">
+              <div><strong>${fmt(unitEffective * item.qty)}</strong></div>
+              <div style="color:var(--text-muted); text-decoration:line-through; font-size:12px;">${fmt(C.unitRegCad * item.qty)}</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    `).join('');
+
+    foot.innerHTML = `
+      <div style="display:grid; gap:6px; font-size:13px; margin-bottom:12px;">
+        <div style="display:flex; justify-content:space-between; color:var(--text-muted);"><span>Original price</span><span>${fmt(regTotal)}</span></div>
+        <div style="display:flex; justify-content:space-between; color:var(--accent-pink);"><span>You save (${savePct}%)</span><span>−${fmt(savings)}</span></div>
+        <div style="display:flex; justify-content:space-between; font-size:16px; font-weight:700; padding-top:6px; border-top:1px solid var(--border);">
+          <span>Estimated total</span><span>${fmt(saleTotal)} ${esc(state.currency.code)}</span>
+        </div>
+        <div style="font-size:12px; color:var(--text-muted);">Free tracked shipping. Taxes calculated at checkout.</div>
+      </div>
+      <div style="display:grid; gap:8px;">
+        <button class="btn btn-primary" type="button" style="width:100%;" onclick="window._demoCheckout('drawer-checkout-status')">Check out</button>
+        <a href="#/cart" class="btn btn-ghost" style="width:100%;" onclick="closeAllOverlays()">View full cart</a>
+      </div>
+      <div id="drawer-checkout-status" role="status" aria-live="polite"></div>
+    `;
+  }
+
+  window._demoCheckout = (targetId) => {
+    const { totalQty, saleTotal } = calcCartTotals();
+    const target = document.getElementById(targetId);
+    if (!target) return;
+    target.innerHTML = `
+      <div class="poc-notice">
+        <span class="poc-badge">POC Preview</span>
+        <strong>Checkout simulation:</strong> ${totalQty} ${totalQty === 1 ? 'model' : 'models'} totaling <strong>${fmt(saleTotal)} ${esc(state.currency.code)}</strong>. Live Stripe checkout is disabled in this prototype.
+      </div>`;
+  };
+
+  window._stepCart = (idx, delta) => {
+    if (!state.cart[idx]) return;
+    state.cart[idx].qty += delta;
+    if (state.cart[idx].qty <= 0) state.cart.splice(idx, 1);
+    persistCart();
+    updateCartBadge();
+    renderCartDrawer();
+    if (state.activeRoute === '/cart') renderRoute();
+  };
+
+  window._removeCart = (idx) => {
+    if (!state.cart[idx]) return;
+    state.cart.splice(idx, 1);
+    persistCart();
+    updateCartBadge();
+    renderCartDrawer();
+    if (state.activeRoute === '/cart') renderRoute();
+  };
+
+  // Unified Product Card
+  function renderProductCard(p, eager) {
+    const heroV = getFirstAvailableVariant(p);
+    const hasAnyAvail = p.variants.some(v => v.available);
+    const isSingle = p.variants.length === 1;
+    const singleIdx = p.variants.indexOf(heroV);
+    const swatches = p.variants.length > 1 ? `
+      <div class="card-swatches" aria-label="${p.variants.length} finishes available">
+        ${p.variants.slice(0, 4).map(v => `<span class="swatch-dot ${!v.available ? 'out' : ''}" style="background:${esc(v.colorHex)}" title="${esc(v.finish)}${!v.available ? ' (Sold out)' : ''}"></span>`).join('')}
+        <span class="swatch-count">${p.variants.length} finishes</span>
+      </div>` : `<div class="card-swatches"><span class="swatch-count">${esc(heroV.finish)}</span></div>`;
+
+    let ctaHtml;
+    if (!hasAnyAvail) {
+      ctaHtml = `<button class="btn btn-ghost" type="button" disabled>Sold out</button>`;
+    } else if (isSingle) {
+      ctaHtml = `<button class="btn btn-primary" type="button" onclick="window._quickAdd('${esc(p.handle)}', ${singleIdx})">Add to cart</button>`;
+    } else {
+      ctaHtml = `<button class="btn btn-ghost" type="button" onclick="window._openChoose('${esc(p.handle)}')">Choose finish</button>`;
+    }
+
+    return `
+      <article class="product-card">
+        <div class="card-media">
+          <a href="#/products/${esc(p.handle)}" style="width:100%; height:100%; display:block;" aria-label="${esc(p.title)}">
+            ${visualHtml(p.title, heroV.finish, heroV.colorHex, heroV.missingMedia, heroV.image, { eager })}
+          </a>
+          <span class="sale-pill">Save 34%</span>
+        </div>
+        <div class="card-body">
+          ${swatches}
+          <a href="#/products/${esc(p.handle)}" class="card-title">${esc(p.title)}</a>
+          <div class="price-row">
+            <span class="price-sale">${fmt(getProductUnitPriceCad(p))}</span>
+            <span class="price-reg">${fmt(C.unitRegCad)}</span>
+          </div>
+          <div class="card-cta">${ctaHtml}</div>
+        </div>
+      </article>`;
+  }
+
+  // Homepage (#/)
+  function renderHome() {
+    const flagship = PRODUCTS.find(p => p.handle === 'mist-supercar') || PRODUCTS[0];
+    const flagshipV = getFirstAvailableVariant(flagship);
+    const featured = PRODUCTS.slice(0, 6);
+    return `
+      <section class="home-hero">
+        <div class="container home-hero-grid">
+          <div>
+            <div class="hero-eyebrow">1:24 Die-Cast Scale Models</div>
+            <h1 class="page-h1">Exhaust mist. LEDs. Engine sound.</h1>
+            <p class="hero-copy">Heavy alloy 1:24 collector cars with a 3 ml ultrasonic cool-water mist tank, working lights, and authentic engine notes. Safe for any desk or shelf.</p>
+            <div class="hero-ctas">
+              <a href="#/collections/all-models" class="btn btn-primary">Shop all 11 models</a>
+              <a href="#/products/${esc(flagship.handle)}" class="btn btn-red">2-Car Bundle · Save 15%</a>
+            </div>
+          </div>
+          <a href="#/products/${esc(flagship.handle)}" class="hero-feature-card">
+            <div class="hero-feature-media">
+              ${visualHtml(flagship.title, flagshipV.finish, flagshipV.colorHex, flagshipV.missingMedia, flagshipV.image, { eager: true, sizes: '(max-width: 1023px) 94vw, 45vw' })}
+              <span class="sale-pill" style="position:absolute; top:12px; left:12px;">Flagship · Save 34%</span>
+            </div>
+            <div class="hero-feature-meta">
+              <div>
+                <strong>${esc(flagship.title)}</strong>
+                <div style="font-size:12px; color:var(--text-muted);">${esc(flagshipV.finish)} · In stock</div>
+              </div>
+              <div style="text-align:right;">
+                <strong>${fmt(C.unitSaleCad)}</strong>
+                <div class="price-reg">${fmt(C.unitRegCad)}</div>
+              </div>
+            </div>
+          </a>
+        </div>
+      </section>
+
+      <section class="container">
+        <div class="value-strip">
+          <div class="value-card">
+            <strong>Buy any 2+, save 15%</strong>
+            <span>Mix any models or finishes — ${fmt(C.twoCarDisplayEachCad)} each automatically in cart.</span>
+          </div>
+          <div class="value-card">
+            <strong>Free tracked shipping</strong>
+            <span>Ships worldwide with tracked delivery and protective packaging.</span>
+          </div>
+          <div class="value-card">
+            <strong>30-day damage guarantee</strong>
+            <span>Arrived damaged? Send a photo for a free replacement or full refund.</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="container home-section">
+        <div class="section-head">
+          <div>
+            <h2 class="section-h2">Featured models</h2>
+            <p style="color:var(--text-muted); font-size:14px; margin:4px 0 0;">All models include cool-water exhaust mist, LED lights and engine sound.</p>
+          </div>
+          <a href="#/collections/all-models" class="btn btn-ghost">View all ${PRODUCTS.length}</a>
+        </div>
+        <div class="product-grid">
+          ${featured.map((p, idx) => renderProductCard(p, idx < 2)).join('')}
+        </div>
+      </section>
+
+      <section class="container home-section below-fold" style="border-top:1px solid var(--border);">
+        <div class="section-head">
+          <div>
+            <h2 class="section-h2">Store reviews</h2>
+            <div style="font-size:14px; color:var(--text-muted); margin-top:4px;">
+              <span class="stars" aria-hidden="true">★★★★★</span>
+              <span class="sr-only">Rated 4.2 out of 5 stars.</span> 4.2 · 200+ verified collectors
+            </div>
+          </div>
+          <a href="#/pages/faq" class="btn btn-ghost">Read FAQ</a>
+        </div>
+        <div class="reviews-grid">
+          ${window.REV_REVIEWS.map(r => `
+            <div class="review-card">
+              <div class="stars" aria-hidden="true">★★★★★</div>
+              <p style="margin:8px 0;">"${esc(r.text)}"</p>
+              <div style="font-size:12px; color:var(--text-muted);">${esc(r.author)} · ${esc(r.date)}</div>
+            </div>
+          `).join('')}
+        </div>
+      </section>
+    `;
+  }
+
+  // Filtering & Sorting Logic
+  function getActiveFilterCount() {
+    let n = 0;
+    if (state.filterAvail !== 'all') n++;
+    if (state.filterMinPrice !== null) n++;
+    if (state.filterMaxPrice !== null) n++;
+    return n;
+  }
+
+  function getFilteredProducts(defaultSort) {
+    let list = [...PRODUCTS];
+    if (state.filterAvail === 'in') list = list.filter(p => p.variants.some(v => v.available));
+    if (state.filterAvail === 'out') list = list.filter(p => p.variants.some(v => !v.available));
+
+    list = list.filter(p => {
+      const priceActive = convertCad(getProductUnitPriceCad(p));
+      if (state.filterMinPrice !== null && priceActive < state.filterMinPrice) return false;
+      if (state.filterMaxPrice !== null && priceActive > state.filterMaxPrice) return false;
+      return true;
+    });
+
+    const sort = state.sortBy || defaultSort || 'featured';
+    if (sort === 'alpha-asc') list.sort((a, b) => a.title.localeCompare(b.title));
+    else if (sort === 'alpha-desc') list.sort((a, b) => b.title.localeCompare(a.title));
+    else if (sort === 'price-asc') {
+      list.sort((a, b) => (getProductUnitPriceCad(a) - getProductUnitPriceCad(b)) || (a.featuredOrder - b.featuredOrder));
+    } else if (sort === 'price-desc') {
+      list.sort((a, b) => (getProductUnitPriceCad(b) - getProductUnitPriceCad(a)) || (a.featuredOrder - b.featuredOrder));
+    } else {
+      list.sort((a, b) => a.featuredOrder - b.featuredOrder);
+    }
+    return { list, activeSort: sort };
+  }
+
+  function renderFilterSheet() {
+    const body = document.getElementById('filter-sheet-body');
+    const foot = document.getElementById('filter-sheet-foot');
+    const defaultSort = state.activeRoute === '/collections/all' ? 'alpha-asc' : 'featured';
+    const { list } = getFilteredProducts(defaultSort);
+    const sym = esc(state.currency.symbol);
+    const minVal = state.filterMinPrice !== null ? state.filterMinPrice : '';
+    const maxVal = state.filterMaxPrice !== null ? state.filterMaxPrice : '';
+    const rangeInvalid = state.filterMinPrice !== null && state.filterMaxPrice !== null && state.filterMinPrice > state.filterMaxPrice;
+
+    body.innerHTML = `
+      <div style="display:grid; gap:20px;">
+        <div>
+          <div class="field-label" style="margin-bottom:10px;">Availability</div>
+          <div style="display:flex; flex-wrap:wrap; gap:8px;">
+            <button type="button" class="filter-chip ${state.filterAvail === 'all' ? 'active' : ''}" aria-pressed="${state.filterAvail === 'all'}" onclick="window._setAvail('all', true)">All (${PRODUCTS.length})</button>
+            <button type="button" class="filter-chip ${state.filterAvail === 'in' ? 'active' : ''}" aria-pressed="${state.filterAvail === 'in'}" onclick="window._setAvail('in', true)">In stock</button>
+            <button type="button" class="filter-chip ${state.filterAvail === 'out' ? 'active' : ''}" aria-pressed="${state.filterAvail === 'out'}" onclick="window._setAvail('out', true)">Has sold-out finishes</button>
+          </div>
+        </div>
+        <div>
+          <div class="field-label" style="margin-bottom:8px;">Price range (${esc(state.currency.code)})</div>
+          <p style="margin:0 0 10px; font-size:12px; color:var(--text-muted);">Current model price: ${fmt(C.unitSaleCad)}</p>
+          <div style="display:grid; grid-template-columns: 1fr 1fr; gap:10px;">
+            <div class="field-group">
+              <label for="sheet-min-price" class="field-label">Min (${sym})</label>
+              <input id="sheet-min-price" class="field-input" type="number" inputmode="decimal" min="0" step="any" placeholder="0" value="${esc(minVal)}" onchange="window._setPriceRange(this.value, undefined, true)" />
+            </div>
+            <div class="field-group">
+              <label for="sheet-max-price" class="field-label">Max (${sym})</label>
+              <input id="sheet-max-price" class="field-input" type="number" inputmode="decimal" min="0" step="any" placeholder="${convertCad(C.unitSaleCad)}" value="${esc(maxVal)}" onchange="window._setPriceRange(undefined, this.value, true)" />
+            </div>
+          </div>
+          ${rangeInvalid ? `<div class="field-error" style="margin-top:8px;">Minimum price cannot exceed maximum price.</div>` : ''}
+        </div>
+      </div>`;
+
+    foot.innerHTML = `
+      <div style="display:flex; gap:10px;">
+        <button type="button" class="btn btn-ghost" style="flex:1;" onclick="window._resetFilters(true)">Reset</button>
+        <button type="button" class="btn btn-primary" style="flex:2;" onclick="closeAllOverlays()">Show ${list.length} ${list.length === 1 ? 'model' : 'models'}</button>
+      </div>`;
+  }
+
+  function renderCollection(isAllProducts) {
+    const title = isAllProducts ? 'Products' : 'All models';
+    const defaultSort = isAllProducts ? 'alpha-asc' : 'featured';
+    const { list: items, activeSort } = getFilteredProducts(defaultSort);
+    const filterCount = getActiveFilterCount();
+    const sym = esc(state.currency.symbol);
+    const minVal = state.filterMinPrice !== null ? state.filterMinPrice : '';
+    const maxVal = state.filterMaxPrice !== null ? state.filterMaxPrice : '';
+
+    const sortOptions = `
+      <option value="featured" ${activeSort === 'featured' ? 'selected' : ''}>Featured</option>
+      <option value="alpha-asc" ${activeSort === 'alpha-asc' ? 'selected' : ''}>Alphabetically, A–Z</option>
+      <option value="alpha-desc" ${activeSort === 'alpha-desc' ? 'selected' : ''}>Alphabetically, Z–A</option>
+      <option value="price-asc" ${activeSort === 'price-asc' ? 'selected' : ''}>Price, low to high</option>
+      <option value="price-desc" ${activeSort === 'price-desc' ? 'selected' : ''}>Price, high to low</option>
+    `;
+
+    const activePills = [];
+    if (state.filterAvail === 'in') activePills.push(`<button type="button" class="active-pill" onclick="window._setAvail('all')">In stock <span aria-hidden="true">✕</span></button>`);
+    if (state.filterAvail === 'out') activePills.push(`<button type="button" class="active-pill" onclick="window._setAvail('out' === state.filterAvail ? 'all' : 'out')">Has sold-out finishes <span aria-hidden="true">✕</span></button>`);
+    if (state.filterMinPrice !== null) activePills.push(`<button type="button" class="active-pill" onclick="window._setPriceRange('', undefined)">Min ${sym}${state.filterMinPrice} <span aria-hidden="true">✕</span></button>`);
+    if (state.filterMaxPrice !== null) activePills.push(`<button type="button" class="active-pill" onclick="window._setPriceRange(undefined, '')">Max ${sym}${state.filterMaxPrice} <span aria-hidden="true">✕</span></button>`);
+
+    return `
+      <section class="container">
+        <div class="collection-head">
+          <h1 class="page-h1">${esc(title)}</h1>
+          ${isAllProducts ? '' : `<p class="collection-sub">Detailed 1:24 die-cast models, each with exhaust mist, LED lights and engine sound. Mix any 2+ for 15% off.</p>`}
+        </div>
+
+        <!-- Mobile Single-Row Filter + Sort Toolbar -->
+        <div class="toolbar-mobile">
+          <button type="button" class="filter-chip ${filterCount > 0 ? 'active' : ''}" onclick="window._openFilterSheet()">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h18M7 12h10M10 18h4"/></svg>
+            Filter${filterCount ? ` (${filterCount})` : ''}
+          </button>
+          <select class="select-input" aria-label="Sort products" onchange="window._setSort(this.value)">${sortOptions}</select>
+          <button type="button" class="icon-btn" style="border:1px solid var(--border); background:var(--surface);" aria-label="${state.altGrid ? 'Switch to 2-column grid' : 'Switch to 1-column grid'}" aria-pressed="${state.altGrid}" onclick="window._toggleGrid()">
+            ${state.altGrid
+              ? '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>'
+              : '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="4" width="16" height="7"/><rect x="4" y="13" width="16" height="7"/></svg>'}
+          </button>
+        </div>
+
+        <!-- Tablet & Desktop Toolbar -->
+        <div class="toolbar-desktop">
+          <div class="toolbar-group">
+            <button type="button" class="filter-chip ${state.filterAvail === 'all' ? 'active' : ''}" aria-pressed="${state.filterAvail === 'all'}" onclick="window._setAvail('all')">All</button>
+            <button type="button" class="filter-chip ${state.filterAvail === 'in' ? 'active' : ''}" aria-pressed="${state.filterAvail === 'in'}" onclick="window._setAvail('in')">In stock</button>
+            <button type="button" class="filter-chip ${state.filterAvail === 'out' ? 'active' : ''}" aria-pressed="${state.filterAvail === 'out'}" onclick="window._setAvail('out')">Has sold-out finishes</button>
+            <label style="font-size:13px; color:var(--text-muted); display:inline-flex; align-items:center; gap:6px;">Min ${sym}<input name="min-price" type="number" class="select-input" style="width:88px;" min="0" step="any" placeholder="0" value="${esc(minVal)}" onchange="window._setPriceRange(this.value, undefined)" /></label>
+            <label style="font-size:13px; color:var(--text-muted); display:inline-flex; align-items:center; gap:6px;">Max ${sym}<input name="max-price" type="number" class="select-input" style="width:92px;" min="0" step="any" placeholder="${convertCad(C.unitSaleCad)}" value="${esc(maxVal)}" onchange="window._setPriceRange(undefined, this.value)" /></label>
+          </div>
+          <div class="toolbar-group">
+            <select class="select-input" aria-label="Sort products" onchange="window._setSort(this.value)">${sortOptions}</select>
+            <button type="button" class="filter-chip" aria-pressed="${state.altGrid}" onclick="window._toggleGrid()">${state.altGrid ? 'Default grid' : 'Large grid'}</button>
+          </div>
+        </div>
+
+        <div class="active-filters-bar">
+          <span>${items.length} ${items.length === 1 ? 'model' : 'models'}</span>
+          ${activePills.length ? `
+            <div class="active-filter-pills">
+              ${activePills.join('')}
+              <button type="button" class="remove-btn" style="margin:0; min-height:36px;" onclick="window._resetFilters()">Clear all</button>
+            </div>` : ''}
+        </div>
+
+        ${items.length ? `
+          <div class="product-grid ${state.altGrid ? 'grid-alt' : ''}">
+            ${items.map((p, idx) => renderProductCard(p, idx < 2)).join('')}
+          </div>
+        ` : `
+          <div style="border:1px solid var(--border); background:var(--surface); padding:36px 20px; text-align:center;">
+            <p style="font-size:18px; font-weight:700; margin:0 0 8px;">No models match your filters</p>
+            <p style="color:var(--text-muted); font-size:14px; margin:0 0 18px;">Try widening your price range (${esc(state.currency.code)}) or clearing availability filters.</p>
+            <button type="button" class="btn btn-primary" onclick="window._resetFilters()">Reset all filters</button>
+          </div>
+        `}
+      </section>
+    `;
+  }
+
+  window._openFilterSheet = () => { renderFilterSheet(); openOverlay('filter-overlay'); };
+  window._setAvail = (v, fromSheet) => {
+    state.filterAvail = v;
+    renderRoute();
+    if (fromSheet) renderFilterSheet();
+  };
+  window._setPriceRange = (min, max, fromSheet) => {
+    if (min !== undefined) {
+      const trimmed = String(min).trim();
+      state.filterMinPrice = trimmed === '' ? null : (Number.isFinite(Number(trimmed)) ? Math.max(0, Number(trimmed)) : null);
+    }
+    if (max !== undefined) {
+      const trimmed = String(max).trim();
+      state.filterMaxPrice = trimmed === '' ? null : (Number.isFinite(Number(trimmed)) ? Math.max(0, Number(trimmed)) : null);
+    }
+    renderRoute();
+    if (fromSheet) renderFilterSheet();
+  };
+  window._resetFilters = (fromSheet) => {
+    state.filterAvail = 'all';
+    state.filterMinPrice = null;
+    state.filterMaxPrice = null;
+    renderRoute();
+    if (fromSheet) renderFilterSheet();
+  };
+  window._setSort = (v) => { state.sortBy = v; renderRoute(); };
+  window._toggleGrid = () => { state.altGrid = !state.altGrid; renderRoute(); };
+  window._quickAdd = (handle, vIdx) => addToCart(handle, vIdx, 1);
+
+  // Choose Variant Sheet
+  window._openChoose = (handle) => {
+    const p = PRODUCTS.find(x => x.handle === handle);
+    if (!p) return;
+    let selIdx = p.variants.findIndex(v => v.available);
+    if (selIdx < 0) selIdx = 0;
+    const body = document.getElementById('choose-modal-body');
+    const draw = () => {
+      const v = p.variants[selIdx];
+      body.innerHTML = `
+        <div style="display:grid; gap:16px;">
+          <div style="display:grid; grid-template-columns: 88px minmax(0, 1fr); gap:14px; align-items:center;">
+            <div style="width:88px; height:88px; border:1px solid var(--border); overflow:hidden;">
+              ${visualHtml(p.title, v.finish, v.colorHex, v.missingMedia, v.image, { thumb: true, sizes: '88px' })}
+            </div>
+            <div style="min-width:0;">
+              <span class="sale-pill">Save 34%</span>
+              <h2 style="font-size:18px; margin:6px 0 4px;">${esc(p.title)}</h2>
+              <div class="price-row">
+                <span class="price-sale">${fmt(getProductUnitPriceCad(p))}</span>
+                <span class="price-reg">${fmt(C.unitRegCad)}</span>
+              </div>
+            </div>
+          </div>
+          <div>
+            <div style="font-size:13px; color:var(--text-muted); margin-bottom:6px;">
+              Finish: <strong style="color:var(--white);">${esc(v.finish)}</strong>
+              ${!v.available ? `<span class="variant-oos-tag"> · Sold out</span>` : ''}
+            </div>
+            <div class="variant-pills" role="radiogroup" aria-label="Choose finish" style="margin:8px 0 0;">
+              ${p.variants.map((vr, i) => `
+                <button type="button" role="radio" aria-checked="${i === selIdx}" class="variant-pill ${i === selIdx ? 'active' : ''} ${!vr.available ? 'out' : ''}" onclick="window._chooseSel(${i})">
+                  <span class="swatch-dot ${!vr.available ? 'out' : ''}" style="background:${esc(vr.colorHex)}" aria-hidden="true"></span>
+                  <span class="variant-name">${esc(vr.finish)}</span>
+                  ${!vr.available ? `<span class="variant-oos-tag">Sold out</span>` : ''}
+                </button>
+              `).join('')}
+            </div>
+          </div>
+          <div style="display:grid; gap:8px; padding-bottom: var(--safe-bottom);">
+            <button type="button" class="btn btn-primary" style="width:100%;" ${!v.available ? 'disabled' : ''} onclick="closeAllOverlays(); window._quickAdd('${esc(p.handle)}', ${selIdx});">
+              ${v.available ? `Add to cart — ${fmt(getProductUnitPriceCad(p))}` : 'Sold out'}
+            </button>
+            <a href="#/products/${esc(p.handle)}" class="btn btn-ghost" style="width:100%;" onclick="closeAllOverlays()">View full details</a>
+          </div>
+        </div>`;
+    };
+    window._chooseSel = (i) => { selIdx = i; draw(); };
+    draw();
+    openOverlay('choose-overlay');
+  };
+
+  // PDP Rendering & In-Place Updates
+  let pdpStickyObserver = null;
+  function cleanupPdpObserver() {
+    if (pdpStickyObserver) {
+      pdpStickyObserver.disconnect();
+      pdpStickyObserver = null;
+    }
+    document.body.classList.remove('has-pdp-sticky');
+  }
+
+  function setupPdpEnhancements(handle) {
+    cleanupPdpObserver();
+    const ctaWrap = document.getElementById('pdp-primary-cta-wrap');
+    const stickyBar = document.getElementById('pdp-sticky-bottom');
+    if (ctaWrap && stickyBar && 'IntersectionObserver' in window) {
+      document.body.classList.add('has-pdp-sticky');
+      pdpStickyObserver = new IntersectionObserver((entries) => {
+        const entry = entries[0];
+        const show = !entry.isIntersecting && entry.boundingClientRect.bottom < 0;
+        stickyBar.classList.toggle('visible', show);
+        stickyBar.setAttribute('aria-hidden', String(!show));
+      }, { threshold: 0 });
+      pdpStickyObserver.observe(ctaWrap);
+    }
+
+    // Touch swipe on PDP hero gallery
+    const hero = document.getElementById('pdp-gallery-hero');
+    const p = PRODUCTS.find(x => x.handle === handle);
+    if (hero && p && p.variants.length > 1) {
+      let startX = 0;
+      let startY = 0;
+      hero.addEventListener('touchstart', (e) => {
+        startX = e.touches[0].clientX;
+        startY = e.touches[0].clientY;
+      }, { passive: true });
+      hero.addEventListener('touchend', (e) => {
+        const dx = e.changedTouches[0].clientX - startX;
+        const dy = e.changedTouches[0].clientY - startY;
+        if (Math.abs(dx) > 42 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+          const ps = state.pdpState[handle];
+          const next = (ps.variantIdx + (dx < 0 ? 1 : -1) + p.variants.length) % p.variants.length;
+          window._pdpVariant(handle, next);
+        }
+      }, { passive: true });
+    }
+  }
+
+  function updatePdpInPlace(handle) {
+    const p = PRODUCTS.find(x => x.handle === handle);
+    const ps = state.pdpState[handle];
+    if (!p || !ps) return;
+    const v = p.variants[ps.variantIdx] || p.variants[0];
+    const pricing = calcQtyPricingCad(ps.qty);
+
+    const hero = document.getElementById('pdp-gallery-hero');
+    if (hero) {
+      hero.setAttribute('aria-label', `Zoom ${p.title} — ${v.finish}`);
+      hero.innerHTML = `
+        ${visualHtml(p.title, v.finish, v.colorHex, v.missingMedia, v.image, { eager: true, sizes: '(max-width: 1023px) 94vw, 52vw' })}
+        <span class="pdp-zoom-hint" aria-hidden="true">⤢ Zoom</span>`;
+    }
+
+    document.querySelectorAll('.pdp-thumb').forEach((btn, i) => {
+      btn.classList.toggle('active', i === ps.variantIdx);
+      btn.setAttribute('aria-pressed', String(i === ps.variantIdx));
+    });
+    document.querySelectorAll('.pdp-swipe-dot').forEach((dot, i) => {
+      dot.classList.toggle('active', i === ps.variantIdx);
+    });
+
+    const finishLabel = document.getElementById('pdp-finish-label');
+    if (finishLabel) {
+      finishLabel.innerHTML = `Finish: <strong>${esc(v.finish)}</strong>${!v.available ? ` <span class="variant-oos-tag">(Out of stock)</span>` : ''}`;
+    }
+
+    document.querySelectorAll('#pdp-variant-pills .variant-pill').forEach((btn, i) => {
+      btn.classList.toggle('active', i === ps.variantIdx);
+      btn.setAttribute('aria-checked', String(i === ps.variantIdx));
+    });
+
+    const priceMain = document.getElementById('pdp-unit-price');
+    if (priceMain) priceMain.textContent = fmt(pricing.unitEffective);
+
+    const b1 = document.getElementById('pdp-bundle-1');
+    const b2 = document.getElementById('pdp-bundle-2');
+    const b2Price = document.getElementById('pdp-bundle-2-price');
+    const b2Reg = document.getElementById('pdp-bundle-2-reg');
+    const b2Title = document.getElementById('pdp-bundle-2-title');
+    if (b1) { b1.classList.toggle('active', ps.qty === 1); b1.setAttribute('aria-pressed', String(ps.qty === 1)); }
+    if (b2) { b2.classList.toggle('active', ps.qty >= 2); b2.setAttribute('aria-pressed', String(ps.qty >= 2)); }
+    const bundleDisplayQty = Math.max(2, ps.qty);
+    const bundlePricing = calcQtyPricingCad(bundleDisplayQty);
+    if (b2Title) b2Title.innerHTML = `${bundleDisplayQty} cars <span class="sale-pill">Save 15%</span>`;
+    if (b2Price) b2Price.textContent = fmt(bundlePricing.saleTotal);
+    if (b2Reg) b2Reg.textContent = fmt(C.unitSaleCad * bundleDisplayQty);
+
+    const qtyVal = document.getElementById('pdp-qty-val');
+    const qtyDec = document.getElementById('pdp-qty-dec');
+    if (qtyVal) qtyVal.textContent = ps.qty;
+    if (qtyDec) qtyDec.disabled = ps.qty <= 1;
+
+    const cta = document.getElementById('pdp-primary-cta');
+    if (cta) {
+      cta.disabled = !v.available;
+      cta.textContent = v.available ? `Buy now — ${fmt(pricing.saleTotal)}` : 'Sold out';
+    }
+
+    const stickySub = document.getElementById('pdp-sticky-sub');
+    const stickyCta = document.getElementById('pdp-sticky-cta');
+    if (stickySub) stickySub.innerHTML = `${esc(v.finish)} · ${ps.qty} ${ps.qty === 1 ? 'car' : 'cars'} · <strong style="color:var(--white);">${fmt(pricing.saleTotal)}</strong>`;
+    if (stickyCta) {
+      stickyCta.disabled = !v.available;
+      stickyCta.textContent = v.available ? 'Buy now' : 'Sold out';
+    }
+  }
+
+  function renderPDP(handle) {
+    const p = PRODUCTS.find(x => x.handle === handle);
+    if (!p) return render404();
+    if (!state.pdpState[handle]) {
+      const firstAvail = Math.max(0, p.variants.findIndex(v => v.available));
+      state.pdpState[handle] = { variantIdx: firstAvail, qty: 1 };
+    }
+    const ps = state.pdpState[handle];
+    const v = p.variants[ps.variantIdx] || p.variants[0];
+    const pricing = calcQtyPricingCad(ps.qty);
+    const bundleDisplayQty = Math.max(2, ps.qty);
+    const bundlePricing = calcQtyPricingCad(bundleDisplayQty);
+    const siblings = PRODUCTS.filter(x => x.handle !== handle);
+
+    return `
+      <section class="container">
+        <nav class="pdp-breadcrumb" aria-label="Breadcrumb">
+          <a href="#/">Home</a><span aria-hidden="true">/</span>
+          <a href="#/collections/all-models">All models</a><span aria-hidden="true">/</span>
+          <span aria-current="page" style="color:var(--text);">${esc(p.title)}</span>
+        </nav>
+
+        <div class="pdp-main">
+          <div>
+            <div id="pdp-gallery-hero" class="pdp-gallery-hero" role="button" tabindex="0" aria-label="Zoom ${esc(p.title)} — ${esc(v.finish)}" onclick="window._openZoom('${esc(p.handle)}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();window._openZoom('${esc(p.handle)}');}">
+              ${visualHtml(p.title, v.finish, v.colorHex, v.missingMedia, v.image, { eager: true, sizes: '(max-width: 1023px) 94vw, 52vw' })}
+              <span class="pdp-zoom-hint" aria-hidden="true">⤢ Zoom</span>
+            </div>
+            ${p.variants.length > 1 ? `
+              <div class="pdp-swipe-dots" aria-hidden="true">
+                ${p.variants.map((_, i) => `<span class="pdp-swipe-dot ${i === ps.variantIdx ? 'active' : ''}"></span>`).join('')}
+              </div>
+              <div class="pdp-thumbs" aria-label="Product finish images">
+                ${p.variants.map((vr, i) => `
+                  <button type="button" class="pdp-thumb ${i === ps.variantIdx ? 'active' : ''} ${!vr.available ? 'out' : ''}" aria-label="View ${esc(vr.finish)}${!vr.available ? ' (Sold out)' : ''}" aria-pressed="${i === ps.variantIdx}" onclick="window._pdpVariant('${esc(handle)}', ${i})">
+                    ${visualHtml(p.title, vr.finish, vr.colorHex, vr.missingMedia, vr.image, { thumb: true, sizes: '60px' })}
+                  </button>
+                `).join('')}
+              </div>
+            ` : ''}
+          </div>
+
+          <div>
+            <h1 class="page-h1">${esc(p.title)}</h1>
+            <div class="price-row" style="margin-top:10px;">
+              <span id="pdp-unit-price" class="price-sale" style="font-size:22px;">${fmt(pricing.unitEffective)}</span>
+              <span class="price-reg" style="font-size:14px;">${fmt(C.unitRegCad)}</span>
+              <span class="sale-pill">Save 34%</span>
+            </div>
+            <a href="#reviews" class="rh-store-link" onclick="event.preventDefault(); const r=document.getElementById('reviews'); if(r) r.scrollIntoView({behavior:'smooth'});">
+              <span class="stars" aria-hidden="true">★★★★★</span>
+              <span class="sr-only">Rated 4.2 out of 5 stars.</span>
+              <span>4.2 · 200+ store reviews</span>
+            </a>
+            <p style="color:var(--text-muted); margin:0 0 8px;">${esc(p.summary)}</p>
+            <p style="font-size:13px; color:var(--text-muted); margin:0;">${esc(p.specs)}</p>
+
+            <div id="pdp-finish-label" style="margin-top:16px; font-size:14px;">
+              Finish: <strong>${esc(v.finish)}</strong>${!v.available ? ` <span class="variant-oos-tag">(Out of stock)</span>` : ''}
+            </div>
+            <div id="pdp-variant-pills" class="variant-pills" role="radiogroup" aria-label="Select finish">
+              ${p.variants.map((vr, i) => `
+                <button type="button" role="radio" aria-checked="${i === ps.variantIdx}" class="variant-pill ${i === ps.variantIdx ? 'active' : ''} ${!vr.available ? 'out' : ''}" onclick="window._pdpVariant('${esc(handle)}', ${i})">
+                  <span class="swatch-dot ${!vr.available ? 'out' : ''}" style="background:${esc(vr.colorHex)}" aria-hidden="true"></span>
+                  <span class="variant-name">${esc(vr.finish)}</span>
+                  ${!vr.available ? `<span class="variant-oos-tag">Sold out</span>` : ''}
+                </button>
+              `).join('')}
+            </div>
+
+            <div style="font-size:14px; font-weight:600;">Bundle &amp; Save</div>
+            <div class="bundle-cards">
+              <button id="pdp-bundle-1" type="button" class="bundle-card ${ps.qty === 1 ? 'active' : ''}" aria-pressed="${ps.qty === 1}" onclick="window._pdpBundle('${esc(handle)}', 1)">
+                <div><strong>1 car</strong><div style="font-size:12px; color:var(--text-muted);">Standard single model</div></div>
+                <strong>${fmt(C.unitSaleCad)}</strong>
+              </button>
+              <button id="pdp-bundle-2" type="button" class="bundle-card ${ps.qty >= 2 ? 'active' : ''}" aria-pressed="${ps.qty >= 2}" onclick="window._pdpBundle('${esc(handle)}', 2)">
+                <div>
+                  <strong id="pdp-bundle-2-title">${bundleDisplayQty} cars <span class="sale-pill">Save 15%</span></strong>
+                  <div style="font-size:12px; color:var(--text-muted);">${fmt(C.twoCarDisplayEachCad)} each. Mix any 2+ models or colours.</div>
+                </div>
+                <div style="text-align:right; flex-shrink:0;">
+                  <strong id="pdp-bundle-2-price">${fmt(bundlePricing.saleTotal)}</strong>
+                  <div id="pdp-bundle-2-reg" class="price-reg">${fmt(C.unitSaleCad * bundleDisplayQty)}</div>
+                </div>
+              </button>
+            </div>
+
+            <div style="font-size:13px; color:var(--text-muted); margin-bottom:14px;">Estimated delivery: <strong style="color:var(--white);">${esc(p.eta)}</strong></div>
+
+            <div id="pdp-primary-cta-wrap" class="pdp-cta-row">
+              <div class="qty-stepper">
+                <button id="pdp-qty-dec" type="button" aria-label="Decrease quantity" ${ps.qty <= 1 ? 'disabled' : ''} onclick="window._pdpQty('${esc(handle)}', -1)">−</button>
+                <span id="pdp-qty-val" aria-live="polite">${ps.qty}</span>
+                <button type="button" aria-label="Increase quantity" onclick="window._pdpQty('${esc(handle)}', 1)">+</button>
+              </div>
+              <button id="pdp-primary-cta" type="button" class="btn btn-primary" ${!v.available ? 'disabled' : ''} onclick="window._pdpBuy('${esc(handle)}')">
+                ${v.available ? `Buy now — ${fmt(pricing.saleTotal)}` : 'Sold out'}
+              </button>
+            </div>
+            <p style="font-size:12px; color:var(--text-muted); margin-top:10px;">Secure checkout. Pay by card, Apple Pay, Google Pay or Shop Pay. <a href="#/collections/all-models" style="text-decoration:underline;">See all models</a></p>
+
+            <div class="trust-grid">
+              <div>Free tracked shipping</div>
+              <div>30-day damage guarantee</div>
+              <div>Ships in 3–7 business days</div>
+            </div>
+
+            <div class="accordion-list">
+              ${window.REV_ACCORDIONS.map((acc, i) => `
+                <div class="accordion-item ${i === 0 ? 'open' : ''}">
+                  <button type="button" class="accordion-btn" aria-expanded="${i === 0}" aria-controls="pdp-acc-${i}" onclick="window._toggleAccordion(this)">
+                    <span>${esc(acc.title)}</span><span class="accordion-icon" aria-hidden="true">+</span>
+                  </button>
+                  <div id="pdp-acc-${i}" class="accordion-panel" role="region">${esc(acc.body)}</div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+
+        ${p.isV12Chrome ? `
+          <div class="below-fold" style="margin:36px 0;">
+            <h2 class="section-h2" style="margin-bottom:14px;">The details / A closer look</h2>
+            <div class="editorial-3col">
+              <div class="editorial-block"><div class="editorial-num">01 EXHAUST</div><h3 style="margin:6px 0;">Cool Water Mist</h3><p style="color:var(--text-muted); font-size:14px; margin:0;">3 ml ultrasonic vapour tank produces realistic rear exhaust mist for 30–45 minutes per fill.</p></div>
+              <div class="editorial-block"><div class="editorial-num">02 DETAILS</div><h3 style="margin:6px 0;">Die-Cast Alloy</h3><p style="color:var(--text-muted); font-size:14px; margin:0;">Opening butterfly doors, front hood, and rear engine cover with steerable front axle.</p></div>
+              <div class="editorial-block"><div class="editorial-num">03 UNBOXING</div><h3 style="margin:6px 0;">Ready to Display</h3><p style="color:var(--text-muted); font-size:14px; margin:0;">Includes 1:24 V12 Chrome model, water filler bottle, and quick-start guide.</p></div>
+            </div>
+          </div>
+        ` : ''}
+
+        <div class="below-fold" style="margin:36px 0;">
+          <h2 class="section-h2">Add a second model</h2>
+          <p style="color:var(--text-muted); font-size:14px; margin:4px 0 8px;">Buy any 2 models and get 15% off automatically.</p>
+          <div class="cross-sell-strip">
+            ${siblings.map(s => {
+              const sv = getFirstAvailableVariant(s);
+              return `
+                <a href="#/products/${esc(s.handle)}" class="cross-sell-card">
+                  <div style="aspect-ratio:1/1; overflow:hidden; background:var(--surface-2);">
+                    ${visualHtml(s.title, sv.finish, sv.colorHex, sv.missingMedia, sv.image, { sizes: '180px' })}
+                  </div>
+                  <div style="font-size:13px; font-weight:600; line-height:1.3;">${esc(s.title)}</div>
+                  <div style="font-size:12px; color:var(--text-muted);">${fmt(getProductUnitPriceCad(s))}</div>
+                </a>`;
+            }).join('')}
+          </div>
+        </div>
+
+        <div id="faq" class="below-fold" style="margin:36px 0;">
+          <h2 class="section-h2" style="margin-bottom:12px;">FAQ / Common questions</h2>
+          <div class="accordion-list">
+            ${window.REV_FAQS.map((f, i) => `
+              <div class="accordion-item">
+                <button type="button" class="accordion-btn" aria-expanded="false" aria-controls="pdp-faq-${i}" onclick="window._toggleAccordion(this)">
+                  <span>${esc(f.q)}</span><span class="accordion-icon" aria-hidden="true">+</span>
+                </button>
+                <div id="pdp-faq-${i}" class="accordion-panel" role="region">${esc(f.a)}</div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+
+        <div id="reviews" class="below-fold" style="margin:36px 0;">
+          <h2 class="section-h2">Store reviews · <span class="stars" aria-hidden="true">★★★★★</span> <span class="sr-only">4.2 out of 5 stars</span>4.2 (200+)</h2>
+          <div class="reviews-grid">
+            ${window.REV_REVIEWS.map(r => `
+              <div class="review-card">
+                <div class="stars" aria-hidden="true">★★★★★</div>
+                <p style="margin:8px 0;">"${esc(r.text)}"</p>
+                <div style="font-size:12px; color:var(--text-muted);">${esc(r.author)} · ${esc(r.date)}</div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      </section>
+
+      <div id="pdp-sticky-bottom" class="pdp-sticky-bottom" aria-hidden="true">
+        <div class="pdp-sticky-info">
+          <div class="pdp-sticky-title">${esc(p.title)}</div>
+          <div id="pdp-sticky-sub" class="pdp-sticky-sub">${esc(v.finish)} · ${ps.qty} ${ps.qty === 1 ? 'car' : 'cars'} · <strong style="color:var(--white);">${fmt(pricing.saleTotal)}</strong></div>
+        </div>
+        <button id="pdp-sticky-cta" type="button" class="btn btn-primary" ${!v.available ? 'disabled' : ''} onclick="window._pdpBuy('${esc(handle)}')">
+          ${v.available ? 'Buy now' : 'Sold out'}
+        </button>
+      </div>
+    `;
+  }
+
+  window._toggleAccordion = (btn) => {
+    const item = btn.parentElement;
+    const isOpen = item.classList.toggle('open');
+    btn.setAttribute('aria-expanded', String(isOpen));
+  };
+
+  window._pdpVariant = (handle, idx) => {
+    if (!state.pdpState[handle]) return;
+    state.pdpState[handle].variantIdx = idx;
+    updatePdpInPlace(handle);
+  };
+  window._pdpBundle = (handle, qty) => {
+    if (!state.pdpState[handle]) return;
+    state.pdpState[handle].qty = qty === 2 ? Math.max(2, state.pdpState[handle].qty) : 1;
+    updatePdpInPlace(handle);
+  };
+  window._pdpQty = (handle, delta) => {
+    if (!state.pdpState[handle]) return;
+    state.pdpState[handle].qty = Math.max(1, Math.min(99, state.pdpState[handle].qty + delta));
+    updatePdpInPlace(handle);
+  };
+  window._pdpBuy = (handle) => {
+    const ps = state.pdpState[handle];
+    if (!ps) return;
+    addToCart(handle, ps.variantIdx, ps.qty);
+  };
+
+  // Full-Bleed Mobile Zoom Lightbox with Variant Cycling
+  let zoomState = { handle: null, idx: 0 };
+  function renderZoomContent() {
+    const p = PRODUCTS.find(x => x.handle === zoomState.handle);
+    if (!p) return;
+    const v = p.variants[zoomState.idx] || p.variants[0];
+    document.getElementById('zoom-title').textContent = `${p.title} — ${v.finish}`;
+    const body = document.getElementById('zoom-body');
+    body.classList.remove('zoomed');
+    body.innerHTML = visualHtml(p.title, v.finish, v.colorHex, v.missingMedia, v.image, { eager: true, contain: true, sizes: '100vw' });
+    const nav = document.getElementById('zoom-nav');
+    if (p.variants.length > 1) {
+      nav.innerHTML = `
+        <button type="button" class="btn btn-ghost" onclick="window._stepZoom(-1)">← Prev</button>
+        <span style="font-size:12px; color:var(--text-muted);">${zoomState.idx + 1} / ${p.variants.length} · Tap image to zoom</span>
+        <button type="button" class="btn btn-ghost" onclick="window._stepZoom(1)">Next →</button>`;
+    } else {
+      nav.innerHTML = `<span style="font-size:12px; color:var(--text-muted); margin:0 auto;">Tap image to zoom</span>`;
+    }
+  }
+  window._openZoom = (handle) => {
+    const ps = state.pdpState[handle];
+    zoomState = { handle, idx: ps ? ps.variantIdx : 0 };
+    renderZoomContent();
+    openOverlay('zoom-overlay');
+  };
+  window._stepZoom = (delta) => {
+    const p = PRODUCTS.find(x => x.handle === zoomState.handle);
+    if (!p) return;
+    zoomState.idx = (zoomState.idx + delta + p.variants.length) % p.variants.length;
+    if (state.pdpState[p.handle]) {
+      state.pdpState[p.handle].variantIdx = zoomState.idx;
+      updatePdpInPlace(p.handle);
+    }
+    renderZoomContent();
+  };
+
+  // Dedicated Cart Page
+  function renderCartPage() {
+    const { totalQty, hasBundle, regTotal, saleTotal, unitEffective, savings, savePct } = calcCartTotals();
+    if (totalQty === 0) {
+      return renderProse('Your cart', `<p>Your cart is empty. Mix any 2+ models to unlock 15% off automatically.</p><a href="#/collections/all-models" class="btn btn-primary" style="margin-top:16px;">Continue shopping</a>`);
+    }
+    return `
+      <section class="container prose-page" style="max-width:1120px;">
+        <h1 class="page-h1">Your cart (${totalQty})</h1>
+        ${totalQty === 1 ? `<div class="bundle-upsell" style="margin-top:16px;"><strong>Unlock 15% off:</strong> Add 1 more model to get ${fmt(C.twoCarDisplayEachCad)} each. <a href="#/collections/all-models" style="text-decoration:underline; margin-left:6px;">Browse models</a></div>` : ''}
+        <div class="cart-page-grid">
+          <div>
+            ${state.cart.map((item, idx) => `
+              <div class="cart-line">
+                <div style="width:64px; height:64px; border:1px solid var(--border); overflow:hidden;">
+                  ${visualHtml(item.title, item.finish, item.colorHex, item.missingMedia, item.image, { thumb: true, sizes: '64px' })}
+                </div>
+                <div style="min-width:0;">
+                  <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
+                    <a href="#/products/${esc(item.handle)}" style="font-weight:600;">${esc(item.title)}</a>
+                    <button type="button" class="remove-btn" onclick="window._removeCart(${idx})" aria-label="Remove ${esc(item.title)} ${esc(item.finish)}">Remove</button>
+                  </div>
+                  <div style="font-size:13px; color:var(--text-muted);">Finish: ${esc(item.finish)}${item.sku ? ` · ${esc(item.sku)}` : ''}</div>
+                  ${hasBundle ? `<span class="sale-pill" style="margin-top:6px;">Buy 2+, save 15%</span>` : ''}
+                  <div class="cart-line-controls">
+                    <div class="qty-stepper">
+                      <button type="button" aria-label="Decrease quantity of ${esc(item.title)}" onclick="window._stepCart(${idx}, -1)">−</button>
+                      <span aria-live="polite">${item.qty}</span>
+                      <button type="button" aria-label="Increase quantity of ${esc(item.title)}" onclick="window._stepCart(${idx}, 1)">+</button>
+                    </div>
+                    <div style="text-align:right;">
+                      <strong>${fmt(unitEffective * item.qty)}</strong>
+                      <div class="price-reg">${fmt(C.unitRegCad * item.qty)}</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+          <div class="cart-summary-box">
+            <h2 class="section-h2" style="margin-bottom:14px;">Order summary</h2>
+            <div style="display:grid; gap:8px; font-size:14px;">
+              <div style="display:flex; justify-content:space-between; color:var(--text-muted);"><span>Original price</span><span>${fmt(regTotal)}</span></div>
+              <div style="display:flex; justify-content:space-between; color:var(--accent-pink);"><span>You save (${savePct}%)</span><span>−${fmt(savings)}</span></div>
+              <div style="display:flex; justify-content:space-between; color:var(--text-muted);"><span>Tracked shipping</span><span style="color:var(--success);">Free</span></div>
+              <div style="display:flex; justify-content:space-between; font-size:18px; font-weight:700; margin-top:6px; padding-top:10px; border-top:1px solid var(--border);">
+                <span>Estimated total</span><span>${fmt(saleTotal)} ${esc(state.currency.code)}</span>
+              </div>
+            </div>
+            <button type="button" class="btn btn-primary" style="width:100%; margin-top:16px;" onclick="window._demoCheckout('page-checkout-status')">Check out</button>
+            <a href="#/collections/all-models" class="btn btn-ghost" style="width:100%; margin-top:8px;">Continue shopping</a>
+            <div id="page-checkout-status" role="status" aria-live="polite"></div>
+          </div>
+        </div>
+      </section>
+    `;
+  }
+
+  // Search Matching Helper
+  function searchCatalog(query) {
+    const term = (query || '').trim().toLowerCase();
+    if (!term) return PRODUCTS;
+    return PRODUCTS.filter(p =>
+      p.title.toLowerCase().includes(term) ||
+      p.summary.toLowerCase().includes(term) ||
+      p.specs.toLowerCase().includes(term) ||
+      p.variants.some(v => v.finish.toLowerCase().includes(term) || (v.id && v.id.toLowerCase().includes(term)))
+    );
+  }
+
+  function renderSearchPage(queryStr) {
+    const q = (queryStr || '').trim();
+    const res = searchCatalog(q);
+    const safeQ = esc(q);
+    const suggestions = ['Chrome', 'Purple', 'JDM', 'Muscle', 'Black'];
+    return `
+      <section class="container" style="padding:24px 0 56px;">
+        <h1 class="page-h1">Search</h1>
+        <form class="form-stack" style="margin-bottom:20px;" onsubmit="event.preventDefault(); location.hash='#/search?q=' + encodeURIComponent(this.q.value.trim());">
+          <div style="display:flex; gap:8px;">
+            <label for="search-page-input" class="sr-only">Search catalog</label>
+            <input id="search-page-input" name="q" class="field-input" type="search" enterkeyhint="search" placeholder="Search models, colours, specs..." value="${safeQ}" />
+            <button class="btn btn-primary" type="submit">Search</button>
+          </div>
+        </form>
+        <p style="color:var(--text-muted); font-size:14px; margin:0 0 18px;">
+          ${q ? `Showing ${res.length} ${res.length === 1 ? 'result' : 'results'} for “${safeQ}”` : `Showing all ${res.length} models`}
+        </p>
+        ${res.length ? `
+          <div class="product-grid">
+            ${res.map((p, idx) => renderProductCard(p, idx < 2)).join('')}
+          </div>
+        ` : `
+          <div style="border:1px solid var(--border); background:var(--surface); padding:28px 20px;">
+            <p style="font-weight:700; margin:0 0 8px;">No results found for “${safeQ}”.</p>
+            <p style="color:var(--text-muted); font-size:14px; margin:0 0 14px;">Try searching by model type or finish:</p>
+            <div class="search-suggestions" style="margin-bottom:18px;">
+              ${suggestions.map(s => `<a href="#/search?q=${encodeURIComponent(s)}" class="filter-chip">${esc(s)}</a>`).join('')}
+            </div>
+            <a href="#/collections/all-models" class="btn btn-primary">Browse all models</a>
+          </div>
+        `}
+      </section>
+    `;
+  }
+
+  function renderFAQPage() {
+    return `
+      <section class="container prose-page">
+        <h1 class="page-h1">FAQ / Common questions</h1>
+        <div class="accordion-list" style="margin-top:20px;">
+          ${window.REV_FAQS.map((f, i) => `
+            <div class="accordion-item ${i === 0 ? 'open' : ''}">
+              <button type="button" class="accordion-btn" aria-expanded="${i === 0}" aria-controls="faq-item-${i}" onclick="window._toggleAccordion(this)">
+                <span>${esc(f.q)}</span><span class="accordion-icon" aria-hidden="true">+</span>
+              </button>
+              <div id="faq-item-${i}" class="accordion-panel" role="region">${esc(f.a)}</div>
+            </div>
+          `).join('')}
+        </div>
+      </section>
+    `;
+  }
+
+  function renderAuthPage(isAccountHome) {
+    if (isAccountHome) {
+      const email = state.demoUserEmail || 'demo@revora.com';
+      return renderProse('My Account', `
+        <div class="poc-notice" style="margin-top:0; margin-bottom:18px;">
+          <span class="poc-badge">POC Preview</span>
+          Simulated account session for <strong>${esc(email)}</strong>. Authentication is not connected to a live backend in this prototype.
+        </div>
+        <div style="padding:18px; border:1px solid var(--border); background:var(--surface);">
+          <h2 style="font-size:18px; margin-bottom:8px;">Orders</h2>
+          <p style="font-size:14px; margin:0;">No orders placed yet in this POC session.</p>
+        </div>
+        <div style="margin-top:16px; display:flex; flex-wrap:wrap; gap:10px;">
+          <a href="#/collections/all-models" class="btn btn-primary">Shop models</a>
+          <a href="#/account/login" class="btn btn-ghost" onclick="window._demoSignOut()">Sign out</a>
+        </div>
+      `);
+    }
+    return renderProse('Sign in or create account', `
+      <div class="poc-notice" style="margin-top:0;">
+        <span class="poc-badge">POC Preview</span>
+        Demonstration sign-in flow only — no real OTP email is sent.
+      </div>
+      <div class="form-stack">
+        <button type="button" class="btn btn-primary" onclick="window._demoSignIn('demo@revora.com')">Sign in with Shop (Demo)</button>
+        <div style="text-align:center; color:var(--text-muted); font-size:12px;">OR</div>
+        <form class="form-stack" style="margin-top:0;" novalidate onsubmit="window._submitLogin(event)">
+          <div class="field-group">
+            <label for="login-email" class="field-label">Email address</label>
+            <input id="login-email" name="email" class="field-input" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com" required />
+            <div id="login-email-err" class="field-error"></div>
+          </div>
+          <button class="btn btn-ghost" type="submit">Continue with Email OTP (Demo)</button>
+        </form>
+      </div>
+    `);
+  }
+
+  window._demoSignIn = (email) => { state.demoUserEmail = email; location.hash = '#/account'; };
+  window._demoSignOut = () => { state.demoUserEmail = null; };
+  window._submitLogin = (e) => {
+    e.preventDefault();
+    const input = e.target.email;
+    const err = document.getElementById('login-email-err');
+    const val = input.value.trim();
+    if (!val || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val)) {
+      input.setAttribute('aria-invalid', 'true');
+      err.textContent = 'Please enter a valid email address.';
+      input.focus();
+      return;
+    }
+    input.removeAttribute('aria-invalid');
+    err.textContent = '';
+    window._demoSignIn(val);
+  };
+
+  window._submitContact = (e) => {
+    e.preventDefault();
+    const form = e.target;
+    const nameIn = form.name;
+    const emailIn = form.email;
+    const status = document.getElementById('contact-status');
+    let firstInvalid = null;
+
+    const setErr = (el, id, msg) => {
+      const box = document.getElementById(id);
+      if (msg) {
+        el.setAttribute('aria-invalid', 'true');
+        if (box) box.textContent = msg;
+        if (!firstInvalid) firstInvalid = el;
+      } else {
+        el.removeAttribute('aria-invalid');
+        if (box) box.textContent = '';
+      }
+    };
+
+    setErr(nameIn, 'contact-name-err', nameIn.value.trim() ? '' : 'Please enter your name.');
+    setErr(emailIn, 'contact-email-err', /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailIn.value.trim()) ? '' : 'Please enter a valid email address.');
+
+    if (firstInvalid) { firstInvalid.focus(); return; }
+    status.innerHTML = `<div class="poc-notice"><span class="poc-badge">POC Preview</span><strong>Message validated:</strong> Thank you, ${esc(nameIn.value.trim())}. Form submission is simulated in this prototype.</div>`;
+    form.reset();
+  };
+
+  window._submitNewsletter = (e) => {
+    e.preventDefault();
+    const input = e.target.email;
+    const status = document.getElementById('newsletter-status');
+    const val = input.value.trim();
+    if (!val || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val)) {
+      input.setAttribute('aria-invalid', 'true');
+      status.innerHTML = `<div class="field-error" style="margin-top:6px;">Please enter a valid email address.</div>`;
+      input.focus();
+      return;
+    }
+    input.removeAttribute('aria-invalid');
+    status.innerHTML = `<div class="poc-notice"><span class="poc-badge">POC Preview</span><strong>Subscribed (demo):</strong> ${esc(val)} recorded locally for preview.</div>`;
+    e.target.reset();
+  };
+
+  window._togglePrivacyOptOut = () => {
+    state.privacyOptOut = !state.privacyOptOut;
+    safeWriteStorage(STORAGE_PRIVACY, state.privacyOptOut);
+    renderRoute();
+  };
+
+  function renderPolicyNav(activePath) {
+    const policies = [
+      { path: '/policies/privacy-policy', label: 'Privacy policy' },
+      { path: '/policies/refund-policy', label: 'Refund policy' },
+      { path: '/policies/shipping-policy', label: 'Shipping policy' },
+      { path: '/policies/terms-of-service', label: 'Terms of service' },
+      { path: '/pages/data-sharing-opt-out', label: 'Your Privacy Choices' }
+    ];
+    return `<nav class="policy-nav" aria-label="Store policies">${policies.map(pol => `<a href="#${pol.path}" class="${activePath === pol.path ? 'active' : ''}">${pol.label}</a>`).join('')}</nav>`;
+  }
+
+  function renderProse(title, html) {
+    return `<section class="container prose-page"><h1 class="page-h1">${title}</h1>${html}</section>`;
+  }
+
+  function render404() {
+    return renderProse('404 Not Found', `<p>The page you requested could not be found.</p><a href="#/collections/all-models" class="btn btn-primary" style="margin-top:16px;">Back to All models</a>`);
+  }
+
+  function syncActiveNav(path) {
+    document.querySelectorAll('[data-nav-path]').forEach(a => {
+      const target = a.getAttribute('data-nav-path');
+      const isActive = target === path || (target === '/collections/all-models' && path === '/collections/models');
+      a.classList.toggle('active', isActive);
+      if (isActive) a.setAttribute('aria-current', 'page');
+      else a.removeAttribute('aria-current');
+    });
+  }
+
+  let lastPath = null;
+  function renderRoute() {
+    const rawHash = location.hash || '#/';
+    const rawPath = rawHash.replace(/^#/, '') || '/';
+    const [pathOnly, queryString] = rawPath.split('?');
+    const path = pathOnly.length > 1 ? pathOnly.replace(/\/+$/, '') : '/';
+    state.activeRoute = path;
+
+    cleanupPdpObserver();
+    const app = document.getElementById('app');
+    let pageTitle = C.brandName;
+
+    if (path === '/') {
+      app.innerHTML = renderHome();
+      pageTitle = `${C.brandName} — 1:24 Die-Cast Scale Models`;
+    } else if (path === '/collections/all-models' || path === '/collections/models') {
+      app.innerHTML = renderCollection(false);
+      pageTitle = `All Models — ${C.brandName}`;
+    } else if (path === '/collections/all') {
+      app.innerHTML = renderCollection(true);
+      pageTitle = `Shop All — ${C.brandName}`;
+    } else if (path.startsWith('/products/')) {
+      const handle = decodeURIComponent(path.replace('/products/', ''));
+      const prod = PRODUCTS.find(x => x.handle === handle);
+      app.innerHTML = renderPDP(handle);
+      if (prod) {
+        pageTitle = `${prod.title} — ${C.brandName}`;
+        setupPdpEnhancements(handle);
+      } else {
+        pageTitle = `Not Found — ${C.brandName}`;
+      }
+    } else if (path === '/pages/about') {
+      app.innerHTML = renderProse(`About ${esc(C.brandName)}`, `<p>${esc(C.brandName)} builds 1:24 die-cast scale models featuring ultrasonic cool-water exhaust mist, LED headlights and taillights, and authentic engine sound.</p><p>Our product photos are studio renders of the real models.</p><a href="#/collections/all-models" class="btn btn-primary" style="margin-top:12px;">Explore all models</a>`);
+      pageTitle = `About — ${C.brandName}`;
+    } else if (path === '/pages/shipping') {
+      app.innerHTML = renderProse('Shipping &amp; Delivery', `
+        <div class="value-strip" style="padding:12px 0 24px; border-bottom:none;">
+          <div class="value-card"><strong>Processing</strong><span>3–7 business days</span></div>
+          <div class="value-card"><strong>US &amp; Canada</strong><span>7–14 business days (Free tracked)</span></div>
+          <div class="value-card"><strong>International</strong><span>10–20 business days (Free tracked)</span></div>
+        </div>
+        <p>Every order ships with tracked delivery worldwide and is covered by our 30-day damage guarantee.</p>
+        ${renderPolicyNav(path)}
+      `);
+      pageTitle = `Shipping & Delivery — ${C.brandName}`;
+    } else if (path === '/pages/contact') {
+      app.innerHTML = renderProse('Say hello', `
+        <p>Email us at <a href="mailto:${esc(C.supportEmail)}" style="text-decoration:underline; color:var(--white);">${esc(C.supportEmail)}</a> or send a note below.</p>
+        <form class="form-stack" novalidate onsubmit="window._submitContact(event)">
+          <div class="field-group">
+            <label for="contact-name" class="field-label">Name <span aria-hidden="true">*</span></label>
+            <input id="contact-name" name="name" class="field-input" autocomplete="name" required />
+            <div id="contact-name-err" class="field-error"></div>
+          </div>
+          <div class="field-group">
+            <label for="contact-email" class="field-label">Email <span aria-hidden="true">*</span></label>
+            <input id="contact-email" name="email" class="field-input" type="email" inputmode="email" autocomplete="email" required />
+            <div id="contact-email-err" class="field-error"></div>
+          </div>
+          <div class="field-group">
+            <label for="contact-phone" class="field-label">Phone (optional)</label>
+            <input id="contact-phone" name="phone" class="field-input" type="tel" inputmode="tel" autocomplete="tel" />
+          </div>
+          <div class="field-group">
+            <label for="contact-comment" class="field-label">Comment</label>
+            <textarea id="contact-comment" name="comment" class="field-input" rows="4"></textarea>
+          </div>
+          <button class="btn btn-primary" type="submit">Send message</button>
+          <div id="contact-status" role="status" aria-live="polite"></div>
+        </form>
+      `);
+      pageTitle = `Contact — ${C.brandName}`;
+    } else if (path === '/pages/data-sharing-opt-out') {
+      app.innerHTML = renderProse('Your Privacy Choices', `
+        <p>Manage your CCPA/CPRA data-sharing preferences below.</p>
+        <button type="button" class="btn ${state.privacyOptOut ? 'btn-ghost' : 'btn-primary'}" style="margin-top:12px;" aria-pressed="${state.privacyOptOut}" onclick="window._togglePrivacyOptOut()">
+          ${state.privacyOptOut ? 'Opted out of data sharing (Click to re-enable)' : 'Opt out of data sharing'}
+        </button>
+        <div role="status" aria-live="polite">
+          ${state.privacyOptOut ? `<div class="poc-notice"><span class="poc-badge">POC Preview</span><strong>Preference saved locally:</strong> Data-sharing opt-out is currently enabled in this browser.</div>` : ''}
+        </div>
+        ${renderPolicyNav(path)}
+      `);
+      pageTitle = `Your Privacy Choices — ${C.brandName}`;
+    } else if (path === '/policies/shipping-policy') {
+      app.innerHTML = renderProse('Shipping policy', `<p>Free tracked shipping worldwide. Orders ship within 3–7 business days from our manufacturing partner warehouse.</p>${renderPolicyNav(path)}`);
+      pageTitle = `Shipping Policy — ${C.brandName}`;
+    } else if (path === '/policies/refund-policy') {
+      app.innerHTML = renderProse('Refund policy', `<p>30-day damage guarantee: provide photo proof to ${esc(C.supportEmail)} for a replacement or full refund. Bank refunds process in 3–10 business days.</p>${renderPolicyNav(path)}`);
+      pageTitle = `Refund Policy — ${C.brandName}`;
+    } else if (path === '/policies/privacy-policy') {
+      app.innerHTML = renderProse('Privacy policy', `<p>Last updated: October 16, 2026. We collect contact, transaction, device, and usage information solely to fulfill orders, prevent fraud, and improve ${esc(C.brandName)}.</p>${renderPolicyNav(path)}`);
+      pageTitle = `Privacy Policy — ${C.brandName}`;
+    } else if (path === '/policies/terms-of-service') {
+      app.innerHTML = renderProse('Terms of service', `<p>Standard terms governing access, billing, intellectual property, and prohibited uses for ${esc(C.brandName)}.</p>${renderPolicyNav(path)}`);
+      pageTitle = `Terms of Service — ${C.brandName}`;
+    } else if (path === '/cart') {
+      app.innerHTML = renderCartPage();
+      pageTitle = `Your Cart — ${C.brandName}`;
+    } else if (path === '/search') {
+      const q = new URLSearchParams(queryString || '').get('q') || '';
+      app.innerHTML = renderSearchPage(q);
+      pageTitle = q ? `Search: ${q} — ${C.brandName}` : `Search — ${C.brandName}`;
+    } else if (path === '/pages/faq') {
+      app.innerHTML = renderFAQPage();
+      pageTitle = `FAQ — ${C.brandName}`;
+    } else if (path === '/account/login') {
+      app.innerHTML = renderAuthPage(false);
+      pageTitle = `Sign In — ${C.brandName}`;
+    } else if (path === '/account') {
+      app.innerHTML = renderAuthPage(true);
+      pageTitle = `My Account — ${C.brandName}`;
+    } else {
+      app.innerHTML = render404();
+      pageTitle = `404 Not Found — ${C.brandName}`;
+    }
+
+    document.title = pageTitle;
+    syncActiveNav(path);
+    const announcer = document.getElementById('route-announcer');
+    if (announcer && lastPath !== rawPath) announcer.textContent = pageTitle;
+
+    if (lastPath !== rawPath) {
+      window.scrollTo({ top: 0, behavior: 'instant' });
+      lastPath = rawPath;
+    }
+  }
+
+  // Unified Overlay Manager (Focus Trap, Single-Active, Safe iOS Scroll Lock)
+  let activeOverlayEl = null;
+  let lastFocusedEl = null;
+  let lockedScrollY = 0;
+
+  function setBackgroundInert(inert) {
+    ['#skip-link', '#marquee-bar', '.site-header', '#app', '.site-footer'].forEach(sel => {
+      const node = document.querySelector(sel);
+      if (node) node.inert = inert;
+    });
+  }
+
+  function lockBodyScroll() {
+    if (document.body.dataset.scrollLocked === '1') return;
+    lockedScrollY = window.scrollY;
+    document.body.dataset.scrollLocked = '1';
+    document.body.style.position = 'fixed';
+    document.body.style.top = `-${lockedScrollY}px`;
+    document.body.style.left = '0';
+    document.body.style.right = '0';
+  }
+
+  function unlockBodyScroll() {
+    if (document.body.dataset.scrollLocked !== '1') return;
+    document.body.dataset.scrollLocked = '';
+    document.body.style.position = '';
+    document.body.style.top = '';
+    document.body.style.left = '';
+    document.body.style.right = '';
+    window.scrollTo({ top: lockedScrollY, behavior: 'instant' });
+  }
+
+  function getFocusable(container) {
+    return Array.from(container.querySelectorAll(
+      'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+    )).filter(el => el.offsetParent !== null);
+  }
+
+  window.openOverlay = (id) => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    if (!activeOverlayEl) {
+      lastFocusedEl = document.activeElement;
+    } else {
+      activeOverlayEl.classList.remove('open');
+    }
+    if (id === 'region-overlay') renderCurrencyList();
+    if (id === 'search-overlay') {
+      const input = document.getElementById('search-overlay-input');
+      if (input) window._runSearch(input.value);
+    }
+    el.classList.add('open');
+    activeOverlayEl = el;
+    lockBodyScroll();
+    setBackgroundInert(true);
+
+    const menuBtn = document.getElementById('mobile-menu-btn');
+    if (menuBtn) menuBtn.setAttribute('aria-expanded', String(id === 'menu-overlay'));
+
+    requestAnimationFrame(() => {
+      const preferInput = id === 'search-overlay' ? el.querySelector('input') : null;
+      const focusable = preferInput || getFocusable(el)[0];
+      if (focusable) focusable.focus();
+    });
+  };
+
+  window.closeAllOverlays = () => {
+    if (!activeOverlayEl) return;
+    document.querySelectorAll('.overlay-backdrop.open').forEach(el => el.classList.remove('open'));
+    activeOverlayEl = null;
+    setBackgroundInert(false);
+    unlockBodyScroll();
+    const menuBtn = document.getElementById('mobile-menu-btn');
+    if (menuBtn) menuBtn.setAttribute('aria-expanded', 'false');
+    if (lastFocusedEl && typeof lastFocusedEl.focus === 'function' && document.contains(lastFocusedEl)) {
+      lastFocusedEl.focus();
+    }
+    lastFocusedEl = null;
+  };
+
+  window.addEventListener('keydown', (e) => {
+    if (!activeOverlayEl) return;
+    if (e.key === 'Escape') {
+      e.preventDefault();
+      closeAllOverlays();
+      return;
+    }
+    if (e.key === 'Tab') {
+      const items = getFocusable(activeOverlayEl);
+      if (!items.length) return;
+      const first = items[0];
+      const last = items[items.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    }
+  });
+
+  // Search Overlay Logic
+  window._submitOverlaySearch = (e) => {
+    e.preventDefault();
+    const q = document.getElementById('search-overlay-input').value.trim();
+    closeAllOverlays();
+    location.hash = '#/search?q=' + encodeURIComponent(q);
+  };
+
+  window._runSearch = (q) => {
+    const term = (q || '').trim();
+    const res = term ? searchCatalog(term) : PRODUCTS.slice(0, 4);
+    const box = document.getElementById('search-results');
+    const suggestions = ['Chrome', 'Purple', 'JDM', 'Muscle', 'Black'];
+
+    const suggHtml = !term ? `
+      <div style="font-size:12px; color:var(--text-muted); margin-bottom:6px;">Popular searches</div>
+      <div class="search-suggestions" style="margin-top:0; margin-bottom:14px;">
+        ${suggestions.map(s => `<button type="button" class="filter-chip" style="min-height:38px;" onclick="const i=document.getElementById('search-overlay-input'); i.value='${s}'; window._runSearch('${s}'); i.focus();">${s}</button>`).join('')}
+      </div>
+      <div style="font-size:12px; color:var(--text-muted); margin-bottom:4px;">Featured models</div>
+    ` : '';
+
+    if (res.length) {
+      box.innerHTML = suggHtml + res.slice(0, 6).map(p => {
+        const hv = getFirstAvailableVariant(p);
+        return `
+          <a href="#/products/${esc(p.handle)}" class="search-result-row" onclick="closeAllOverlays()">
+            <div style="width:48px; height:48px; border:1px solid var(--border); overflow:hidden;">
+              ${visualHtml(p.title, hv.finish, hv.colorHex, hv.missingMedia, hv.image, { thumb: true, sizes: '48px' })}
+            </div>
+            <div style="min-width:0;">
+              <div style="font-weight:600; font-size:14px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${esc(p.title)}</div>
+              <div style="font-size:12px; color:var(--text-muted);">${p.variants.length} ${p.variants.length === 1 ? 'finish' : 'finishes'}</div>
+            </div>
+            <strong style="font-size:14px;">${fmt(getProductUnitPriceCad(p))}</strong>
+          </a>`;
+      }).join('') + (term ? `
+        <div style="margin-top:12px;">
+          <a href="#/search?q=${encodeURIComponent(term)}" class="btn btn-ghost" style="width:100%;" onclick="closeAllOverlays()">View all ${res.length} ${res.length === 1 ? 'result' : 'results'}</a>
+        </div>` : '');
+    } else {
+      box.innerHTML = `
+        <p style="color:var(--text-muted); font-size:14px; margin:8px 0 12px;">No results found for “${esc(term)}”.</p>
+        <div class="search-suggestions">
+          ${suggestions.map(s => `<button type="button" class="filter-chip" style="min-height:38px;" onclick="const i=document.getElementById('search-overlay-input'); i.value='${s}'; window._runSearch('${s}');">${s}</button>`).join('')}
+        </div>`;
+    }
+  };
+
+  // Region & Currency Selector
+  const currencyFlags = {
+    CA: '<svg viewBox="0 0 24 16" xmlns="http://www.w3.org/2000/svg"><rect width="24" height="16" fill="#fff"/><path fill="#d80621" d="M0 0h7v16H0zm17 0h7v16h-7z"/><path fill="#d80621" d="m12 2 1.2 2.1 1.7-1 .3 2 2-.4-1.6 3.2 2.2 1.4-3 .3.3 2.4h-2.2v2h-1.8v-2h-2.2l.3-2.4-3-.3 2.2-1.4-1.6-3.2 2 .4.3-2 1.7 1z"/></svg>',
+    US: '<svg viewBox="0 0 24 16" xmlns="http://www.w3.org/2000/svg"><rect width="24" height="16" fill="#fff"/><path fill="#b22234" d="M0 0h24v2H0zm0 4h24v2H0zm0 4h24v2H0zm0 4h24v2H0z"/><path fill="#3c3b6e" d="M0 0h11v9H0z"/><g fill="#fff"><circle cx="2" cy="2" r=".55"/><circle cx="5" cy="2" r=".55"/><circle cx="8" cy="2" r=".55"/><circle cx="3.5" cy="4.3" r=".55"/><circle cx="6.5" cy="4.3" r=".55"/><circle cx="2" cy="6.6" r=".55"/><circle cx="5" cy="6.6" r=".55"/><circle cx="8" cy="6.6" r=".55"/></g></svg>',
+    GB: '<svg viewBox="0 0 24 16" xmlns="http://www.w3.org/2000/svg"><rect width="24" height="16" fill="#012169"/><path stroke="#fff" stroke-width="4" d="m0 0 24 16M24 0 0 16"/><path stroke="#c8102e" stroke-width="1.5" d="m0 0 24 16M24 0 0 16"/><path stroke="#fff" stroke-width="6" d="M12 0v16M0 8h24"/><path stroke="#c8102e" stroke-width="3" d="M12 0v16M0 8h24"/></svg>',
+    EU: '<svg viewBox="0 0 24 16" xmlns="http://www.w3.org/2000/svg"><rect width="24" height="16" fill="#003399"/><g fill="#ffcc00"><circle cx="12" cy="3" r=".65"/><circle cx="14.8" cy="3.8" r=".65"/><circle cx="16" cy="6.4" r=".65"/><circle cx="15.2" cy="9.3" r=".65"/><circle cx="12" cy="10.5" r=".65"/><circle cx="8.8" cy="9.3" r=".65"/><circle cx="8" cy="6.4" r=".65"/><circle cx="9.2" cy="3.8" r=".65"/></g></svg>',
+    AU: '<svg viewBox="0 0 24 16" xmlns="http://www.w3.org/2000/svg"><rect width="24" height="16" fill="#012169"/><path fill="#fff" d="m0 0 12 8M12 0 0 8"/><path stroke="#c8102e" stroke-width=".8" d="m0 0 12 8M12 0 0 8"/><path stroke="#fff" stroke-width="2.8" d="M6 0v8M0 4h12"/><path stroke="#c8102e" stroke-width="1.2" d="M6 0v8M0 4h12"/><g fill="#fff"><circle cx="18" cy="3" r=".7"/><circle cx="15" cy="8" r=".65"/><circle cx="21" cy="8" r=".65"/><circle cx="18" cy="12.5" r=".65"/></g></svg>',
+    JP: '<svg viewBox="0 0 24 16" xmlns="http://www.w3.org/2000/svg"><rect width="24" height="16" fill="#fff"/><circle cx="12" cy="8" r="4.5" fill="#bc002d"/></svg>'
+  };
+
+  function renderCurrencyButton() {
+    const button = document.querySelector('.header-actions button[aria-label^="Currency"]');
+    if (button) button.setAttribute('aria-label', `Currency: ${state.currency.code}`);
+    const flagEl = document.getElementById('currency-btn-flag');
+    if (flagEl) flagEl.innerHTML = currencyFlags[state.currency.countryCode] || '';
+    const mFlag = document.getElementById('mobile-currency-flag');
+    const mLabel = document.getElementById('mobile-currency-label');
+    if (mFlag) mFlag.innerHTML = currencyFlags[state.currency.countryCode] || '';
+    if (mLabel) mLabel.textContent = `${state.currency.country} (${state.currency.code})`;
+  }
+
+  function renderCurrencyList() {
+    const container = document.getElementById('currency-list');
+    if (!container) return;
+    container.innerHTML = CURRENCIES.map(c => {
+      const isActive = c.code === state.currency.code;
+      return `
+        <button type="button" class="filter-chip ${isActive ? 'active' : ''}" style="width:100%; min-height:48px; justify-content:space-between;" aria-current="${isActive}" onclick="window._setCurrency('${c.code}')">
+          <span style="display:inline-flex; align-items:center; gap:10px;">
+            <span class="currency-flag" aria-hidden="true">${currencyFlags[c.countryCode] || ''}</span>
+            <span>${esc(c.country)}</span>
+          </span>
+          <strong>${c.code} (${esc(c.symbol)})${isActive ? ' ✓' : ''}</strong>
+        </button>`;
+    }).join('');
+  }
+
+  window._setCurrency = (code) => {
+    const prevRate = state.currency.rate;
+    const next = CURRENCIES.find(c => c.code === code) || CURRENCIES[0];
+    if (next.code !== state.currency.code) {
+      if (state.filterMinPrice !== null) {
+        const cad = state.filterMinPrice / prevRate;
+        state.filterMinPrice = next.zeroDecimal ? Math.round(cad * next.rate) : Number((cad * next.rate).toFixed(2));
+      }
+      if (state.filterMaxPrice !== null) {
+        const cad = state.filterMaxPrice / prevRate;
+        state.filterMaxPrice = next.zeroDecimal ? Math.round(cad * next.rate) : Number((cad * next.rate).toFixed(2));
+      }
+    }
+    state.currency = next;
+    persistCurrency();
+    renderCurrencyButton();
+    closeAllOverlays();
+    renderCartDrawer();
+    renderRoute();
+  };
+
+  window.addEventListener('hashchange', renderRoute);
+  window.addEventListener('DOMContentLoaded', () => {
+    document.querySelectorAll('.brand-name-slot').forEach(el => { el.textContent = C.brandName; });
+    document.getElementById('legal-name-slot').textContent = C.legalName;
+    const skip = document.getElementById('skip-link');
+    if (skip) skip.addEventListener('click', (e) => { e.preventDefault(); const m = document.getElementById('app'); if (m) m.focus(); });
+    renderCurrencyButton();
+    renderCurrencyList();
+    updateCartBadge();
+    renderCartDrawer();
+    renderRoute();
+  });
+})();
+  </script>
+</body>
+</html>
